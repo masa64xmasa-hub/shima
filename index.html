@@ -10,6 +10,14 @@
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;touch-action:none}
   #c{position:fixed;inset:0;width:100%;height:100%;display:block}
   .hud{position:fixed;z-index:10;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+  #crosshair{position:fixed;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%);z-index:12;pointer-events:none;opacity:.88;transition:transform .12s ease}
+  #crosshair::before,#crosshair::after{content:"";position:absolute;background:rgba(255,255,255,.95);box-shadow:0 0 4px rgba(0,0,0,.65);border-radius:2px}
+  #crosshair::before{left:50%;top:2px;width:3px;height:28px;transform:translateX(-50%)}
+  #crosshair::after{top:50%;left:2px;height:3px;width:28px;transform:translateY(-50%)}
+  #crosshair .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#ffd54f;transform:translate(-50%,-50%);box-shadow:0 0 5px rgba(0,0,0,.7)}
+  #crosshair.ready::before,#crosshair.ready::after{background:#fff59d}
+  #crosshair.ready .dot{background:#66bb6a}
+  #crosshair.hit{transform:translate(-50%,-50%) scale(1.22)}
   #topLeft{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));background:rgba(40,20,5,.62);border-radius:12px;padding:6px 10px;min-width:165px}
   #grains{font-size:19px;font-weight:900;line-height:1.1}
   #grains small{font-size:11px;font-weight:700;opacity:.9}
@@ -86,6 +94,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="crosshair"><span class="dot"></span></div>
 <div class="hud" id="topLeft">
   <div id="grains">1.6T <small>粒 のこり</small></div>
   <div id="carryBarWrap"><div id="carryBar"></div></div>
@@ -107,7 +116,7 @@
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.2.4</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.2.5</div>
 <div id="errBox"></div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
@@ -126,7 +135,7 @@
   <div class="stageRow" id="stageRow"></div>
   <div style="font-weight:900">🏺 お宝コレクション <span id="treasureCount"></span></div>
   <div class="treasureGrid" id="treasureGrid"></div>
-  <div class="sub">遊び方: 左下ドラッグで移動、右半分ドラッグで視点、「掬う」押しっぱなしで集める。満タンになったら矢印の先の窯へ運ぶと売れるよ。</div>
+  <div class="sub">遊び方: 左下ドラッグで移動、右半分ドラッグで視点、中央の十字を合わせて「掬う」。満タンになったら矢印の先の窯へ運ぶと売れるよ。</div>
   <button class="closeBtn" data-close="menuOverlay">とじる</button>
   <button class="dangerBtn" id="resetBtn">最初からやり直す（セーブ消去）</button>
 </div></div>
@@ -205,6 +214,7 @@ const WORLD = 120, GRID = 96, CELL = WORLD / GRID;
 const FURNACE = {x:0, z:50};
 const MOVE_BOUND = WORLD/2 - 0.8;
 const DIG_BOUND  = WORLD/2 + 0.6;
+const MAX_RAY_DIST = 34;
 
 function toolArtSvg(i){
   const t = TOOLS[i] || TOOLS[0];
@@ -320,6 +330,8 @@ const canvas = document.getElementById("c");
 let renderer, scene, camera, hemiLight, terrain, terrainPos, ruins, fireLight, handGroup, beaconPoints, treasureSprites=[];
 let radarTimer = 0;
 const player = {x:0, z:40, yaw:0, pitch:-0.12};
+const raycaster = new THREE.Raycaster();
+const centerNDC = new THREE.Vector2(0, 0);
 
 function addMesh(parent, geo, color, x, y, z, rx, ry, rz){
   const mat = typeof color === "number" ? new THREE.MeshLambertMaterial({color}) : color;
@@ -573,7 +585,35 @@ function updateHUD(){
   $("radarBtn").classList.toggle("active", radarTimer > 0);
   $("objective").textContent = S.cleared ? "🏛️ 遺跡出現！次ステージも遊べるよ" : S.carried>=cap ? "満タン！窯へ運ぼう🔥" : st.icon+" "+st.name+"を消そう！";
 }
-function digPoint(){ const dist=2.6+tool().radius*0.35; return {x:player.x-Math.sin(player.yaw)*dist, z:player.z-Math.cos(player.yaw)*dist}; }
+
+function digPoint(){
+  if(camera && terrain){
+    raycaster.setFromCamera(centerNDC, camera);
+    const hits = raycaster.intersectObject(terrain, false);
+    if(hits.length){
+      const pt = hits[0].point;
+      if(hits[0].distance <= MAX_RAY_DIST && Math.abs(pt.x) <= DIG_BOUND && Math.abs(pt.z) <= DIG_BOUND){
+        return {x:pt.x, z:pt.z, hit:true};
+      }
+    }
+  }
+  const dist = Math.min(MAX_RAY_DIST, 3.0 + tool().radius * 0.4);
+  return {
+    x: player.x - Math.sin(player.yaw) * dist,
+    z: player.z - Math.cos(player.yaw) * dist,
+    hit: false
+  };
+}
+
+function updateCrosshair(){
+  const ch = $("crosshair");
+  if(!ch) return;
+  const p = digPoint();
+  const canDig = S.carried < bagCap() && Math.abs(p.x) <= DIG_BOUND && Math.abs(p.z) <= DIG_BOUND && heightAt(p.x, p.z) >= 0.025;
+  ch.classList.toggle("ready", canDig);
+  ch.classList.toggle("hit", input.scooping && canDig);
+}
+
 let lastNoSandToast=0;
 function scoopOnce(){
   const cap=bagCap();
@@ -582,7 +622,7 @@ function scoopOnce(){
   if(Math.abs(p.x)>DIG_BOUND||Math.abs(p.z)>DIG_BOUND) return false;
   if(heightAt(p.x,p.z) < 0.025){
     const now=Date.now();
-    if(now-lastNoSandToast>2600){ toast("ここはもう消えたよ。🔦探す か別の場所へ行こう"); lastNoSandToast=now; }
+    if(now-lastNoSandToast>2600){ toast("十字の先はもう消えたよ。🔦探す か視点を動かそう"); lastNoSandToast=now; }
     return false;
   }
   const amount=Math.min(tool().scoop, cap-S.carried);
@@ -598,7 +638,7 @@ function scoopOnce(){
   refreshTerrain();
   if(radarTimer > 0) updateBeaconPoints();
   spawnSand(p.x, heightAt(p.x,p.z)+0.2, p.z, S.tool>=5?10:5);
-  floater("+"+fmt(amount)+"粒", 52+Math.random()*8, 58);
+  floater("+"+fmt(amount)+"粒", 50, 54);
   checkTreasures(p);
   if(!S.cleared && isTerrainCleared()) onClear();
   updateHUD();
@@ -797,6 +837,10 @@ window.addEventListener("keyup",e=>{ keys[e.key.toLowerCase()]=false; if(e.key==
 function loop(now){
   resize(); requestAnimationFrame(loop);
   const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
+  camera.position.set(player.x, heightAt(player.x,player.z)+1.65, player.z);
+  camera.rotation.order="YXZ"; camera.rotation.y=player.yaw; camera.rotation.x=player.pitch;
+  camera.updateMatrixWorld();
+
   if(!document.querySelector(".overlay.open")){
     S.playSec+=dt;
     let mx=input.moveX, my=input.moveY;
@@ -830,11 +874,10 @@ function loop(now){
       handGroup.position.set(0.36, -0.32 - (input.scooping?0.06:0), -0.52 - (input.scooping?0.08:0));
       handGroup.rotation.set(swing, -0.15, swing*0.5);
     }
+    updateCrosshair();
     updateParticles(dt);
     saveTimer+=dt; if(saveTimer>6){ saveTimer=0; save(); }
   }
-  camera.position.set(player.x, heightAt(player.x,player.z)+1.65, player.z);
-  camera.rotation.order="YXZ"; camera.rotation.y=player.yaw; camera.rotation.x=player.pitch;
   renderer.render(scene,camera);
 }
 
