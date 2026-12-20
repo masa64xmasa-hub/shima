@@ -17,6 +17,7 @@
   #crosshair .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#ffd54f;transform:translate(-50%,-50%);box-shadow:0 0 5px rgba(0,0,0,.7)}
   #crosshair.ready::before,#crosshair.ready::after{background:#fff59d}
   #crosshair.ready .dot{background:#66bb6a}
+  #crosshair.snap .dot{background:#4fc3f7}
   #crosshair.hit{transform:translate(-50%,-50%) scale(1.22)}
   #topLeft{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));background:rgba(40,20,5,.62);border-radius:12px;padding:6px 10px;min-width:165px}
   #grains{font-size:19px;font-weight:900;line-height:1.1}
@@ -116,7 +117,7 @@
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.2.6</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.2.7</div>
 <div id="errBox"></div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
@@ -215,7 +216,7 @@ const WORLD = 120, GRID = 96, CELL = WORLD / GRID;
 const FURNACE = {x:0, z:50};
 const MOVE_BOUND = WORLD/2 - 0.8;
 const DIG_BOUND  = WORLD/2 + 0.6;
-const MAX_RAY_DIST = 34;
+const MAX_RAY_DIST = 48;
 
 function toolArtSvg(i){
   const t = TOOLS[i] || TOOLS[0];
@@ -333,6 +334,7 @@ let radarTimer = 0, flashPhase = 0;
 const player = {x:0, z:40, yaw:0, pitch:-0.12};
 const raycaster = new THREE.Raycaster();
 const centerNDC = new THREE.Vector2(0, 0);
+let aimTarget = {x:0, z:36, hit:false, snapped:false, canDig:false};
 
 function addMesh(parent, geo, color, x, y, z, rx, ry, rz){
   const mat = typeof color === "number" ? new THREE.MeshLambertMaterial({color}) : color;
@@ -611,49 +613,69 @@ function updateHUD(){
   $("objective").textContent = S.cleared ? "🏛️ 遺跡出現！次ステージも遊べるよ" : S.carried>=cap ? "満タン！窯へ運ぼう🔥" : st.icon+" "+st.name+"を消そう！";
 }
 
-function digPoint(){
+function findNearestSand(x, z, maxR){
+  const gi=Math.round((x+WORLD/2)/CELL), gj=Math.round((z+WORLD/2)/CELL), cr=Math.ceil(maxR/CELL);
+  let best=null, bestD=Infinity;
+  for(let j=gj-cr;j<=gj+cr;j++) for(let i=gi-cr;i<=gi+cr;i++){
+    if(i<0||j<0||i>GRID||j>GRID) continue;
+    if(heights[j*(GRID+1)+i] < 0.025) continue;
+    const px=-WORLD/2+i*CELL, pz=-WORLD/2+j*CELL;
+    const d=Math.hypot(px-x, pz-z);
+    if(d<=maxR && d<bestD){ bestD=d; best={x:px, z:pz}; }
+  }
+  return best;
+}
+
+function updateAimTarget(){
+  let baseX = player.x - Math.sin(player.yaw) * 4.5;
+  let baseZ = player.z - Math.cos(player.yaw) * 4.5;
+  let hit = false;
   if(camera && terrain){
     raycaster.setFromCamera(centerNDC, camera);
     const hits = raycaster.intersectObject(terrain, false);
-    if(hits.length){
+    if(hits.length && hits[0].distance <= MAX_RAY_DIST){
       const pt = hits[0].point;
-      if(hits[0].distance <= MAX_RAY_DIST && Math.abs(pt.x) <= DIG_BOUND && Math.abs(pt.z) <= DIG_BOUND){
-        return {x:pt.x, z:pt.z, hit:true};
+      if(Math.abs(pt.x) <= DIG_BOUND && Math.abs(pt.z) <= DIG_BOUND){
+        baseX = pt.x; baseZ = pt.z; hit = true;
       }
     }
   }
-  const dist = Math.min(MAX_RAY_DIST, 3.0 + tool().radius * 0.4);
-  return {
-    x: player.x - Math.sin(player.yaw) * dist,
-    z: player.z - Math.cos(player.yaw) * dist,
-    hit: false
-  };
-}
+  const snapR = Math.max(2.6, tool().radius * 0.95);
+  let tx = baseX, tz = baseZ, snapped = false;
+  if(heightAt(baseX, baseZ) < 0.025){
+    const near = findNearestSand(baseX, baseZ, snapR);
+    if(near){ tx = near.x; tz = near.z; snapped = true; }
+  }
+  const canDig = S.carried < bagCap() && Math.abs(tx) <= DIG_BOUND && Math.abs(tz) <= DIG_BOUND && heightAt(tx, tz) >= 0.025;
+  aimTarget = {x:tx, z:tz, hit, snapped, canDig};
 
-function updateCrosshair(){
   const ch = $("crosshair");
-  if(!ch) return;
-  const p = digPoint();
-  const canDig = S.carried < bagCap() && Math.abs(p.x) <= DIG_BOUND && Math.abs(p.z) <= DIG_BOUND && heightAt(p.x, p.z) >= 0.025;
-  ch.classList.toggle("ready", canDig);
-  ch.classList.toggle("hit", input.scooping && canDig);
+  if(ch){
+    ch.classList.toggle("ready", canDig && !snapped);
+    ch.classList.toggle("snap", canDig && snapped);
+    ch.classList.toggle("hit", input.scooping && canDig);
+  }
 }
 
 let lastNoSandToast=0;
 function scoopOnce(){
   const cap=bagCap();
-  if(S.carried>=cap) return false;
-  const p=digPoint();
-  if(Math.abs(p.x)>DIG_BOUND||Math.abs(p.z)>DIG_BOUND) return false;
-  if(heightAt(p.x,p.z) < 0.025){
+  if(S.carried>=cap){
     const now=Date.now();
-    if(now-lastNoSandToast>2600){ toast("十字の先はもう消えたよ。🔦探す か視点を動かそう"); lastNoSandToast=now; }
+    if(now-lastNoSandToast>2600){ toast("バッグが満タン！矢印の窯へ運ぼう🔥"); lastNoSandToast=now; }
+    return false;
+  }
+  updateAimTarget();
+  const p = aimTarget;
+  if(!p.canDig){
+    const now=Date.now();
+    if(now-lastNoSandToast>2600){ toast("十字の近くに砂がないよ。🔦探す か視点を動かそう"); lastNoSandToast=now; }
     return false;
   }
   const amount=Math.min(tool().scoop, cap-S.carried);
   if(amount<=0) return false;
   S.carried+=amount; S.removed+=amount;
-  const r=tool().radius, depth=Math.min(1.6, 0.014 + Math.sqrt(amount)*0.00012 + S.tool*0.014);
+  const r=tool().radius, depth=Math.min(1.8, Math.max(0.06, 0.03 + Math.sqrt(amount)*0.00018 + S.tool*0.022));
   const gi=Math.round((p.x+WORLD/2)/CELL), gj=Math.round((p.z+WORLD/2)/CELL), cr=Math.ceil(r/CELL);
   for(let j=gj-cr;j<=gj+cr;j++) for(let i=gi-cr;i<=gi+cr;i++){
     if(i<0||j<0||i>GRID||j>GRID) continue;
@@ -852,8 +874,12 @@ const scoopBtn=$("scoopBtn");
 let scoopTimer=0, saveTimer=0, lastT=performance.now(), sellCooldown=0, mouseLook=null;
 function scoopDown(e){ e.preventDefault(); input.scooping=true; scoopBtn.classList.add("held"); $("toolView").classList.add("scooping"); scoopOnce(); scoopTimer=0; }
 function scoopUp(){ input.scooping=false; scoopBtn.classList.remove("held"); $("toolView").classList.remove("scooping"); save(); }
-scoopBtn.addEventListener("touchstart",scoopDown,{passive:false}); scoopBtn.addEventListener("touchend",e=>{e.preventDefault();scoopUp();},{passive:false});
-scoopBtn.addEventListener("mousedown",scoopDown); window.addEventListener("mouseup",()=>{ if(input.scooping) scoopUp(); mouseLook=null; });
+scoopBtn.addEventListener("touchstart",scoopDown,{passive:false});
+scoopBtn.addEventListener("touchend",e=>{e.preventDefault();scoopUp();},{passive:false});
+scoopBtn.addEventListener("touchcancel",e=>{e.preventDefault();scoopUp();},{passive:false});
+scoopBtn.addEventListener("mousedown",scoopDown);
+window.addEventListener("mouseup",()=>{ if(input.scooping) scoopUp(); mouseLook=null; });
+window.addEventListener("blur",()=>{ if(input.scooping) scoopUp(); mouseLook=null; });
 canvas.addEventListener("mousedown",e=>{ mouseLook={x:e.clientX,y:e.clientY}; });
 window.addEventListener("mousemove",e=>{ if(!mouseLook) return; player.yaw-=(e.clientX-mouseLook.x)*0.0042; player.pitch=Math.max(-0.9,Math.min(0.65,player.pitch-(e.clientY-mouseLook.y)*0.0035)); mouseLook={x:e.clientX,y:e.clientY}; });
 window.addEventListener("keydown",e=>{ keys[e.key.toLowerCase()]=true; if((e.key===" "||e.key.toLowerCase()==="e")&&!input.scooping) scoopDown(e); });
@@ -877,7 +903,7 @@ function loop(now){
       player.x=Math.max(-MOVE_BOUND,Math.min(MOVE_BOUND,player.x+(-sin*(-my)+cos*mx)/len*sp));
       player.z=Math.max(-MOVE_BOUND,Math.min(MOVE_BOUND,player.z+(-cos*(-my)-sin*mx)/len*sp));
     }
-    if(input.scooping){ scoopTimer+=dt; const interval=S.tool>=5?0.09:0.17; while(scoopTimer>=interval){ scoopTimer-=interval; if(!scoopOnce()) break; } }
+    if(input.scooping){ scoopTimer+=dt; const interval=S.tool>=5?0.09:0.16; while(scoopTimer>=interval){ scoopTimer-=interval; if(!scoopOnce()) break; } }
     sellCooldown-=dt;
     const dF=Math.hypot(player.x-FURNACE.x, player.z-(FURNACE.z-3));
     if(dF<5.4 && S.carried>0 && sellCooldown<=0){ sellAtFurnace(); sellCooldown=0.8; }
@@ -901,7 +927,7 @@ function loop(now){
       handGroup.position.set(0.36, -0.32 - (input.scooping?0.06:0), -0.52 - (input.scooping?0.08:0));
       handGroup.rotation.set(swing, -0.15, swing*0.5);
     }
-    updateCrosshair();
+    updateAimTarget();
     updateParticles(dt);
     saveTimer+=dt; if(saveTimer>6){ saveTimer=0; save(); }
   }
