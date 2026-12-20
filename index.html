@@ -44,7 +44,9 @@
   .panel{position:relative;background:#fff8ec;border-radius:18px;max-width:560px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 18px;color:#4e342e;box-shadow:0 12px 40px rgba(0,0,0,.4)}
   .panel h2{margin:0 0 4px;font-size:21px}
   .panel .sub{font-size:12px;color:#8d6e63;margin-bottom:10px}
+  .shopSectionTitle{font-weight:900;font-size:13px;color:#6d4c41;margin:10px 0 6px}
   .shopItem{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ffe0b2;border-radius:14px;padding:8px 12px;margin-bottom:8px}
+  .shopItem.upg{border-color:#ffcc80;background:#fffdf8}
   .shopItem .ic{font-size:30px;width:42px;text-align:center}
   .shopItem .info{flex:1;min-width:0}
   .shopItem .nm{font-weight:900;font-size:15px}
@@ -95,7 +97,7 @@
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.1.0</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.2.0</div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
   <button class="closeX" data-close="shopOverlay">✕ とじる</button>
@@ -186,7 +188,7 @@ const totalGrains = () => stage().totalGrains;
 
 function freshState(){
   return {
-    coins:0, tool:0, furnaceLv:0, speedLv:0, carried:0, removed:0,
+    coins:0, tool:0, furnaceLv:0, speedLv:0, bagLv:0, carried:0, removed:0,
     trips:0, panes:0, treasures:[], playSec:0, cleared:false,
     stageIndex:0, unlockedStages:[0], stageHeights:{}
   };
@@ -237,6 +239,7 @@ function load(){
   }catch(e){}
   S.stageIndex = Math.max(0, Math.min(STAGES.length-1, S.stageIndex|0));
   decodeHeights(S.stageHeights[stage().id]);
+  S.carried = Math.min(S.carried, bagCap());
 }
 
 function terrainStats(){
@@ -384,8 +387,14 @@ function resize(){
 
 const $=id=>document.getElementById(id);
 const tool=()=>TOOLS[S.tool];
-const sellRate=()=>Math.pow(1.6,S.furnaceLv);
-const moveSpeed=()=>7.5*Math.pow(1.22,S.speedLv);
+const bagMult=()=>Math.pow(1.5, S.bagLv);
+const bagCap=()=>Math.round(tool().cap * bagMult());
+const sellRate=()=>Math.pow(1.6, S.furnaceLv);
+const moveSpeed=()=>7.5 * Math.pow(1.22, S.speedLv);
+const bagPrice=()=>Math.round(120 * Math.pow(4.2, S.bagLv));
+const speedPrice=()=>Math.round(180 * Math.pow(4.5, S.speedLv));
+const furnacePrice=()=>Math.round(260 * Math.pow(5.5, S.furnaceLv));
+
 let toastTimer=null;
 function toast(msg,ms){ const t=$("toast"); t.textContent=msg; t.style.opacity=1; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.opacity=0,ms||2200); }
 function floater(text,xPct,yPct,color){
@@ -393,23 +402,26 @@ function floater(text,xPct,yPct,color){
   d.style.left=(xPct||50)+"%"; d.style.top=(yPct||55)+"%"; if(color) d.style.color=color;
   $("floaters").appendChild(d); setTimeout(()=>d.remove(),1200);
 }
+function canAffordAnyUpgrade(){
+  return S.coins>=bagPrice() || S.coins>=speedPrice() || S.coins>=furnacePrice();
+}
 function updateHUD(){
   const st=stage(), rem=remaining(), pct=Math.min(100,((totalGrains()-rem)/totalGrains())*100);
   $("grains").innerHTML = fmt(rem) + " <small>"+st.unit+" のこり ("+pct.toFixed(pct<0.1?3:1)+"%)</small>";
   $("coins").textContent = "🪙 " + fmt(S.coins);
-  const cap=tool().cap;
+  const cap=bagCap();
   $("carry").textContent = tool().icon+" "+fmt(S.carried)+" / "+fmt(cap)+" 粒"+(S.carried>=cap?" 満タン！":"");
   $("carryBar").style.width = Math.min(100,S.carried/cap*100)+"%";
   $("toolName").textContent = tool().icon+" "+tool().name;
   $("toolView").textContent = tool().icon;
   const next=TOOLS[S.tool+1];
-  $("shopBtn").classList.toggle("glow", !!(next && S.coins>=next.price));
+  $("shopBtn").classList.toggle("glow", !!(next && S.coins>=next.price) || canAffordAnyUpgrade());
   $("objective").textContent = S.cleared ? "🏛️ 遺跡出現！次ステージも遊べるよ" : S.carried>=cap ? "満タン！窯へ運ぼう🔥" : st.icon+" "+st.name+"を消そう！";
 }
 function digPoint(){ const dist=2.6+tool().radius*0.35; return {x:player.x-Math.sin(player.yaw)*dist, z:player.z-Math.cos(player.yaw)*dist}; }
 let lastNoSandToast=0;
 function scoopOnce(){
-  const cap=tool().cap;
+  const cap=bagCap();
   if(S.carried>=cap) return false;
   const p=digPoint();
   if(Math.abs(p.x)>57||Math.abs(p.z)>57) return false;
@@ -484,17 +496,64 @@ $("nextStageBtn").onclick=()=>{
 };
 
 function renderShop(){
-  $("shopCoins").textContent="所持コイン: 🪙 "+fmt(S.coins)+" ／ 道具: "+tool().icon+" "+tool().name;
+  $("shopCoins").textContent="所持コイン: 🪙 "+fmt(S.coins)+" ／ バッグ: "+fmt(S.carried)+" / "+fmt(bagCap())+" 粒";
   const list=$("shopList"); list.innerHTML="";
+
+  const upgTitle=document.createElement("div"); upgTitle.className="shopSectionTitle";
+  upgTitle.textContent="⚡ アップグレード（最初から購入可能）";
+  list.appendChild(upgTitle);
+
+  const upgrades=[
+    {
+      icon:"🎒", name:"バッグ容量アップ Lv."+S.bagLv,
+      desc:"容量 "+fmt(bagCap())+"粒 → "+fmt(Math.round(tool().cap*bagMult()*1.5))+"粒（×1.5）",
+      price:bagPrice(),
+      buy:()=>{ S.bagLv++; toast("🎒 バッグ容量がアップした！"); }
+    },
+    {
+      icon:"👟", name:"足を速く Lv."+S.speedLv,
+      desc:"移動速度 "+moveSpeed().toFixed(1)+" → "+(moveSpeed()*1.22).toFixed(1),
+      price:speedPrice(),
+      buy:()=>{ S.speedLv++; toast("👟 移動速度がアップした！"); }
+    },
+    {
+      icon:"🔥", name:"窯を強化 Lv."+S.furnaceLv,
+      desc:"ガラス売値 ×"+sellRate().toFixed(2)+" → ×"+(sellRate()*1.6).toFixed(2),
+      price:furnacePrice(),
+      buy:()=>{ S.furnaceLv++; toast("🔥 窯の売値がアップした！"); }
+    },
+  ];
+  upgrades.forEach(u=>{
+    const row=document.createElement("div"); row.className="shopItem upg";
+    row.innerHTML='<div class="ic">'+u.icon+'</div><div class="info"><div class="nm">'+u.name+'</div><div class="ds">'+u.desc+'</div></div>';
+    const btn=document.createElement("button"); btn.className="buyBtn";
+    btn.textContent="🪙 "+fmt(u.price);
+    btn.disabled=S.coins<u.price;
+    btn.onclick=()=>{
+      if(S.coins<u.price) return;
+      S.coins-=u.price; u.buy();
+      renderShop(); updateHUD(); save();
+    };
+    row.appendChild(btn); list.appendChild(row);
+  });
+
+  const toolTitle=document.createElement("div"); toolTitle.className="shopSectionTitle";
+  toolTitle.textContent="🛠️ 道具（基礎容量 × バッグ倍率）";
+  list.appendChild(toolTitle);
+
   TOOLS.forEach((t,i)=>{
     if(!i) return;
     const owned=S.tool>=i, isNext=S.tool===i-1;
     const row=document.createElement("div"); row.className="shopItem";
-    row.innerHTML='<div class="ic">'+t.icon+'</div><div class="info"><div class="nm">'+t.name+'</div><div class="ds">1回 '+fmt(t.scoop)+'粒 ／ 容量 '+fmt(t.cap)+'粒</div></div>';
+    row.innerHTML='<div class="ic">'+t.icon+'</div><div class="info"><div class="nm">'+t.name+'</div><div class="ds">1回 '+fmt(t.scoop)+'粒 ／ 基礎容量 '+fmt(t.cap)+'粒</div></div>';
     const btn=document.createElement("button"); btn.className="buyBtn"+(owned?" owned":"");
     btn.textContent=owned?"装備中 ✓":(!isNext?"🔒 ":"")+"🪙 "+fmt(t.price);
     btn.disabled=owned||!isNext||S.coins<t.price;
-    btn.onclick=()=>{ S.coins-=t.price; S.tool=i; S.carried=Math.min(S.carried,t.cap); renderShop(); updateHUD(); save(); };
+    btn.onclick=()=>{
+      if(S.coins<t.price||!isNext) return;
+      S.coins-=t.price; S.tool=i; S.carried=Math.min(S.carried,bagCap());
+      renderShop(); updateHUD(); save();
+    };
     row.appendChild(btn); list.appendChild(row);
   });
 }
