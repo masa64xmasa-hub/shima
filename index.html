@@ -41,6 +41,8 @@
   @keyframes scoopAnim{0%{transform:rotate(0) translateY(0)}45%{transform:rotate(-24deg) translateY(16px)}100%{transform:rotate(0) translateY(0)}}
   #scoopBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;border:4px solid rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,#ffca28,#f57c00);color:#fff;font-size:19px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5);box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer}
   #scoopBtn:active,#scoopBtn.held{transform:scale(.92)}
+  #jumpBtn{right:calc(120px + env(safe-area-inset-right));bottom:calc(136px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:radial-gradient(circle at 35% 30%,#4fc3f7,#0288d1);color:#fff;font-size:13px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5);box-shadow:0 5px 14px rgba(0,0,0,.3);cursor:pointer}
+  #jumpBtn:active,#jumpBtn.held{transform:scale(.92)}
   #toolName{right:calc(14px + env(safe-area-inset-right));bottom:calc(130px + env(safe-area-inset-bottom));background:rgba(40,20,5,.68);border-radius:10px;padding:4px 10px;font-size:12px;font-weight:900;text-align:center;display:flex;align-items:center;gap:6px}
   #toolName img{width:20px;height:20px;display:block;border-radius:4px}
   #stickBase{width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);display:none;pointer-events:none;z-index:11;position:fixed}
@@ -113,11 +115,12 @@
 </div>
 <div class="hud" id="toolName"><img id="toolNameImg" alt=""><span>手</span></div>
 <div class="hud" id="toolView"><img id="toolViewImg" alt=""></div>
+<button class="hud" id="jumpBtn">ジャンプ</button>
 <button class="hud" id="scoopBtn">掬う</button>
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.2.7</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.2.8</div>
 <div id="errBox"></div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
@@ -136,7 +139,7 @@
   <div class="stageRow" id="stageRow"></div>
   <div style="font-weight:900">🏺 お宝コレクション <span id="treasureCount"></span></div>
   <div class="treasureGrid" id="treasureGrid"></div>
-  <div class="sub">遊び方: 左下ドラッグで移動、右半分ドラッグで視点、中央の十字を合わせて「掬う」。満タンになったら矢印の先の窯へ運ぶと売れるよ。</div>
+  <div class="sub">遊び方: 左下ドラッグで移動、右半分ドラッグで視点、中央の十字を合わせて「掬う」。Shift/F またはジャンプボタンで跳べるよ。</div>
   <button class="closeBtn" data-close="menuOverlay">とじる</button>
   <button class="dangerBtn" id="resetBtn">最初からやり直す（セーブ消去）</button>
 </div></div>
@@ -217,6 +220,10 @@ const FURNACE = {x:0, z:50};
 const MOVE_BOUND = WORLD/2 - 0.8;
 const DIG_BOUND  = WORLD/2 + 0.6;
 const MAX_RAY_DIST = 48;
+const PLAYER_RADIUS = 0.85;
+const EYE_HEIGHT = 1.65;
+const GRAVITY = 24;
+const JUMP_SPEED = 9.2;
 
 function toolArtSvg(i){
   const t = TOOLS[i] || TOOLS[0];
@@ -331,10 +338,52 @@ load();
 const canvas = document.getElementById("c");
 let renderer, scene, camera, hemiLight, terrain, terrainPos, ruins, fireLight, handGroup, beaconPoints, treasureSprites=[];
 let radarTimer = 0, flashPhase = 0;
-const player = {x:0, z:40, yaw:0, pitch:-0.12};
+const player = {x:0, z:40, yaw:0, pitch:-0.12, yOffset:0, velY:0, grounded:true};
 const raycaster = new THREE.Raycaster();
 const centerNDC = new THREE.Vector2(0, 0);
 let aimTarget = {x:0, z:36, hit:false, snapped:false, canDig:false};
+
+// 当たり判定用（box: {type:'box', x, z, hx, hz}, circle: {type:'circle', x, z, r}）
+const COLLIDERS = [
+  {type:"box", x:FURNACE.x, z:FURNACE.z+1.6, hx:3.3, hz:2.5},
+];
+
+function resolveCollisions(){
+  for(let pass=0;pass<2;pass++){
+    for(const c of COLLIDERS){
+      if(c.type === "box"){
+        const minX = c.x - c.hx - PLAYER_RADIUS;
+        const maxX = c.x + c.hx + PLAYER_RADIUS;
+        const minZ = c.z - c.hz - PLAYER_RADIUS;
+        const maxZ = c.z + c.hz + PLAYER_RADIUS;
+        if(player.x > minX && player.x < maxX && player.z > minZ && player.z < maxZ){
+          const dLeft = Math.abs(player.x - minX);
+          const dRight = Math.abs(maxX - player.x);
+          const dTop = Math.abs(player.z - minZ);
+          const dBottom = Math.abs(maxZ - player.z);
+          const m = Math.min(dLeft, dRight, dTop, dBottom);
+          if(m === dLeft) player.x = minX;
+          else if(m === dRight) player.x = maxX;
+          else if(m === dTop) player.z = minZ;
+          else player.z = maxZ;
+        }
+      }else if(c.type === "circle"){
+        const dx = player.x - c.x;
+        const dz = player.z - c.z;
+        const dist = Math.hypot(dx, dz);
+        const minDist = c.r + PLAYER_RADIUS;
+        if(dist < minDist){
+          if(dist > 0.0001){
+            player.x = c.x + (dx / dist) * minDist;
+            player.z = c.z + (dz / dist) * minDist;
+          }else{
+            player.z = c.z + minDist;
+          }
+        }
+      }
+    }
+  }
+}
 
 function addMesh(parent, geo, color, x, y, z, rx, ry, rz){
   const mat = typeof color === "number" ? new THREE.MeshLambertMaterial({color}) : color;
@@ -457,6 +506,7 @@ function initThree(){
   scene.add(beaconPoints);
 
   buildFurnace(); buildRuins(); buildDecor(); buildTreasures();
+  resolveCollisions();
   applyStageTheme();
   resize();
 }
@@ -538,6 +588,7 @@ function buildDecor(){
     const s=0.5+rnd()*1.1;
     const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(s), new THREE.MeshLambertMaterial({color:0x7d7a75}));
     rock.position.set(x,heightAt(x,z)+s*0.3,z); scene.add(rock);
+    COLLIDERS.push({type:"circle", x, z, r:s*0.95});
   }
 }
 const TREASURE_POS=[[-19,33],[-14,26],[20,16],[-26,8],[6,4],[-8,-4],[26,-10],[-20,-18],[14,-24],[-34,-30],[34,-34],[0,-38],[-40,18],[42,24]];
@@ -728,7 +779,8 @@ function switchStage(idx){
   S.carried = 0;
   decodeHeights(S.stageHeights[stage().id]);
   S.cleared = isTerrainCleared();
-  player.x = 0; player.z = 40;
+  player.x = 0; player.z = 40; player.yOffset = 0; player.velY = 0; player.grounded = true;
+  resolveCollisions();
   applyStageTheme();
   updateHUD(); save();
   toast(stage().icon+" "+stage().name+" に移動！",2400);
@@ -843,7 +895,7 @@ $("resetBtn").onclick=()=>{ if(confirm("セーブを消して最初からやり�
 
 const input={moveX:0,moveY:0,scooping:false}, touches={stick:null,look:null}, keys={};
 let stickOrigin={x:0,y:0}, lookLast={x:0,y:0};
-const isUI=el=>el.closest(".overlay")||el.closest("#topRight")||el.id==="scoopBtn";
+const isUI=el=>el.closest(".overlay")||el.closest("#topRight")||el.id==="scoopBtn"||el.id==="jumpBtn";
 document.addEventListener("touchstart",e=>{
   for(const t of e.changedTouches){
     if(isUI(t.target)) continue;
@@ -871,26 +923,43 @@ const touchEnd=e=>{ for(const t of e.changedTouches){ if(t.identifier===touches.
 document.addEventListener("touchend",touchEnd); document.addEventListener("touchcancel",touchEnd);
 
 const scoopBtn=$("scoopBtn");
+const jumpBtn=$("jumpBtn");
 let scoopTimer=0, saveTimer=0, lastT=performance.now(), sellCooldown=0, mouseLook=null;
+function tryJump(){
+  if(document.querySelector(".overlay.open")) return;
+  if(player.grounded){
+    player.velY = JUMP_SPEED;
+    player.grounded = false;
+  }
+}
 function scoopDown(e){ e.preventDefault(); input.scooping=true; scoopBtn.classList.add("held"); $("toolView").classList.add("scooping"); scoopOnce(); scoopTimer=0; }
 function scoopUp(){ input.scooping=false; scoopBtn.classList.remove("held"); $("toolView").classList.remove("scooping"); save(); }
 scoopBtn.addEventListener("touchstart",scoopDown,{passive:false});
 scoopBtn.addEventListener("touchend",e=>{e.preventDefault();scoopUp();},{passive:false});
 scoopBtn.addEventListener("touchcancel",e=>{e.preventDefault();scoopUp();},{passive:false});
 scoopBtn.addEventListener("mousedown",scoopDown);
-window.addEventListener("mouseup",()=>{ if(input.scooping) scoopUp(); mouseLook=null; });
-window.addEventListener("blur",()=>{ if(input.scooping) scoopUp(); mouseLook=null; });
+jumpBtn.addEventListener("touchstart",e=>{e.preventDefault();jumpBtn.classList.add("held");tryJump();},{passive:false});
+jumpBtn.addEventListener("touchend",e=>{e.preventDefault();jumpBtn.classList.remove("held");},{passive:false});
+jumpBtn.addEventListener("mousedown",e=>{e.preventDefault();jumpBtn.classList.add("held");tryJump();});
+window.addEventListener("mouseup",()=>{ if(input.scooping) scoopUp(); jumpBtn.classList.remove("held"); mouseLook=null; });
+window.addEventListener("blur",()=>{ if(input.scooping) scoopUp(); jumpBtn.classList.remove("held"); mouseLook=null; });
 canvas.addEventListener("mousedown",e=>{ mouseLook={x:e.clientX,y:e.clientY}; });
 window.addEventListener("mousemove",e=>{ if(!mouseLook) return; player.yaw-=(e.clientX-mouseLook.x)*0.0042; player.pitch=Math.max(-0.9,Math.min(0.65,player.pitch-(e.clientY-mouseLook.y)*0.0035)); mouseLook={x:e.clientX,y:e.clientY}; });
-window.addEventListener("keydown",e=>{ keys[e.key.toLowerCase()]=true; if((e.key===" "||e.key.toLowerCase()==="e")&&!input.scooping) scoopDown(e); });
-window.addEventListener("keyup",e=>{ keys[e.key.toLowerCase()]=false; if(e.key===" "||e.key.toLowerCase()==="e") scoopUp(); });
+window.addEventListener("keydown",e=>{
+  const k = e.key.toLowerCase();
+  keys[k]=true;
+  if((e.key===" "||k==="e")&&!input.scooping) scoopDown(e);
+  if(k==="shift"||k==="f") tryJump();
+});
+window.addEventListener("keyup",e=>{
+  const k = e.key.toLowerCase();
+  keys[k]=false;
+  if(e.key===" "||k==="e") scoopUp();
+});
 
 function loop(now){
   resize(); requestAnimationFrame(loop);
   const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
-  camera.position.set(player.x, heightAt(player.x,player.z)+1.65, player.z);
-  camera.rotation.order="YXZ"; camera.rotation.y=player.yaw; camera.rotation.x=player.pitch;
-  camera.updateMatrixWorld();
 
   if(!document.querySelector(".overlay.open")){
     S.playSec+=dt;
@@ -902,7 +971,19 @@ function loop(now){
       const sp=moveSpeed()*Math.min(1,len)*dt, sin=Math.sin(player.yaw), cos=Math.cos(player.yaw);
       player.x=Math.max(-MOVE_BOUND,Math.min(MOVE_BOUND,player.x+(-sin*(-my)+cos*mx)/len*sp));
       player.z=Math.max(-MOVE_BOUND,Math.min(MOVE_BOUND,player.z+(-cos*(-my)-sin*mx)/len*sp));
+      resolveCollisions();
     }
+
+    if(!player.grounded || player.velY > 0){
+      player.yOffset += player.velY * dt;
+      player.velY -= GRAVITY * dt;
+      if(player.yOffset <= 0){
+        player.yOffset = 0;
+        player.velY = 0;
+        player.grounded = true;
+      }
+    }
+
     if(input.scooping){ scoopTimer+=dt; const interval=S.tool>=5?0.09:0.16; while(scoopTimer>=interval){ scoopTimer-=interval; if(!scoopOnce()) break; } }
     sellCooldown-=dt;
     const dF=Math.hypot(player.x-FURNACE.x, player.z-(FURNACE.z-3));
@@ -923,14 +1004,19 @@ function loop(now){
       if(radarTimer === 0){ flashPhase = 0; refreshTerrain(false); updateHUD(); }
     }
     if(handGroup){
+      const jumpLift = player.grounded ? 0 : Math.min(0.08, player.velY * 0.01);
       const swing = input.scooping ? Math.sin(now*0.025)*0.22 : Math.sin(now*0.004)*0.02;
-      handGroup.position.set(0.36, -0.32 - (input.scooping?0.06:0), -0.52 - (input.scooping?0.08:0));
+      handGroup.position.set(0.36, -0.32 - (input.scooping?0.06:0) + jumpLift, -0.52 - (input.scooping?0.08:0));
       handGroup.rotation.set(swing, -0.15, swing*0.5);
     }
     updateAimTarget();
     updateParticles(dt);
     saveTimer+=dt; if(saveTimer>6){ saveTimer=0; save(); }
   }
+
+  camera.position.set(player.x, heightAt(player.x,player.z)+EYE_HEIGHT+player.yOffset, player.z);
+  camera.rotation.order="YXZ"; camera.rotation.y=player.yaw; camera.rotation.x=player.pitch;
+  camera.updateMatrixWorld();
   renderer.render(scene,camera);
 }
 
