@@ -107,7 +107,7 @@
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.2.3</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.2.4</div>
 <div id="errBox"></div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
@@ -164,6 +164,7 @@ window.addEventListener("unhandledrejection", e => showErr(e.reason || e));
 "></script>
 <script>
 "use strict";
+const MAX_UPG_LV = 10;
 const TOOLS = [
   {name:"手",                  icon:"🖐️", scoop:1,      cap:10,      price:0,        radius:1.1, bg1:"#ffe0b2", bg2:"#8d6e63"},
   {name:"スプーン",            icon:"🥄", scoop:25,     cap:150,     price:40,       radius:1.3, bg1:"#eceff1", bg2:"#546e7a"},
@@ -283,6 +284,7 @@ function save(){
     localStorage.setItem(SAVE_KEY, JSON.stringify(S));
   }catch(e){}
 }
+function clampLv(v){ return Math.max(0, Math.min(MAX_UPG_LV, v|0)); }
 function load(){
   S = freshState();
   try{
@@ -294,9 +296,9 @@ function load(){
   if(!Array.isArray(S.unlockedTools) || !S.unlockedTools.length) S.unlockedTools=[0];
   if(!S.unlockedTools.includes(0)) S.unlockedTools.unshift(0);
   for(let i=0;i<=S.tool;i++) if(!S.unlockedTools.includes(i)) S.unlockedTools.push(i);
-  S.bagLv = Math.max(0, S.bagLv|0);
-  S.speedLv = Math.max(0, S.speedLv|0);
-  S.furnaceLv = Math.max(0, S.furnaceLv|0);
+  S.bagLv = clampLv(S.bagLv);
+  S.speedLv = clampLv(S.speedLv);
+  S.furnaceLv = clampLv(S.furnaceLv);
   S.carried = Math.max(0, Number(S.carried)||0);
   decodeHeights(S.stageHeights[stage().id]);
 }
@@ -306,11 +308,11 @@ function terrainStats(){
   for(let k=0;k<heights.length;k++){
     const h=heights[k];
     sum+=h; if(h>max) max=h;
-    if(h>=0.08) remainCells++;
+    if(h>=0.025) remainCells++;
   }
   return {avg:sum/heights.length, max, ratio:remainCells/heights.length};
 }
-const isTerrainCleared = () => { const t=terrainStats(); return t.max < 0.10 && t.avg < 0.03; };
+const isTerrainCleared = () => { const t=terrainStats(); return t.max < 0.03 && t.avg < 0.015; };
 const remaining = () => isTerrainCleared() ? 0 : Math.max(1, Math.round(totalGrains() * terrainStats().ratio));
 
 load();
@@ -334,42 +336,42 @@ function rebuildHandTool(){
   const skin = 0xf2c49b, wood = 0x8d6e63, metal = 0xd0d8e0, dark = 0x263238;
   const t = S.tool;
 
-  if(t === 0){ // 手
+  if(t === 0){
     addMesh(handGroup, new THREE.BoxGeometry(0.18,0.12,0.18), skin, 0,0,0);
     for(let f=0;f<4;f++) addMesh(handGroup, new THREE.BoxGeometry(0.034,0.11,0.038), skin, -0.058+f*0.038, -0.02, -0.10);
-  }else if(t === 1){ // スプーン
+  }else if(t === 1){
     addMesh(handGroup, new THREE.BoxGeometry(0.14,0.1,0.12), skin, 0,0.03,0.04);
     addMesh(handGroup, new THREE.CylinderGeometry(0.015,0.015,0.34,8), metal, 0,0.01,-0.14, Math.PI/2.4);
     addMesh(handGroup, new THREE.SphereGeometry(0.085,12,8,0,Math.PI*2,0,Math.PI/2), 0xffffff, 0,-0.04,-0.32, Math.PI);
-  }else if(t === 2){ // シャベル
+  }else if(t === 2){
     addMesh(handGroup, new THREE.CylinderGeometry(0.022,0.022,0.52,8), wood, 0,0.04,-0.22, Math.PI/2.5);
     addMesh(handGroup, new THREE.BoxGeometry(0.22,0.03,0.26), metal, 0,-0.05,-0.46, 0.35);
-  }else if(t === 3){ // バケツ
+  }else if(t === 3){
     addMesh(handGroup, new THREE.CylinderGeometry(0.17,0.12,0.24,14), 0x29b6f6, 0,-0.04,-0.28);
     addMesh(handGroup, new THREE.TorusGeometry(0.15,0.018,8,16), 0xe0f7fa, 0,0.08,-0.28, Math.PI/2);
-  }else if(t === 4){ // 一輪車
+  }else if(t === 4){
     addMesh(handGroup, new THREE.BoxGeometry(0.32,0.14,0.36), 0xff7043, 0,-0.04,-0.30, 0.15);
     addMesh(handGroup, new THREE.TorusGeometry(0.09,0.03,8,14), dark, 0,-0.12,-0.50, 0, Math.PI/2);
-  }else if(t === 5){ // 掃除機
+  }else if(t === 5){
     addMesh(handGroup, new THREE.CylinderGeometry(0.11,0.14,0.38,14), 0x5c6bc0, 0,0,-0.26, Math.PI/2);
     addMesh(handGroup, new THREE.TorusGeometry(0.14,0.03,8,16), 0x80deea, 0,0,-0.46);
-  }else if(t === 6){ // 砂吸引車
+  }else if(t === 6){
     addMesh(handGroup, new THREE.BoxGeometry(0.28,0.18,0.38), 0xffa726, 0,-0.03,-0.26);
     addMesh(handGroup, new THREE.CylinderGeometry(0.07,0.09,0.24,10), dark, 0,-0.06,-0.50, Math.PI/2);
-  }else if(t === 7){ // 巨大掘削機
+  }else if(t === 7){
     addMesh(handGroup, new THREE.BoxGeometry(0.30,0.16,0.28), 0xffd54f, 0,-0.05,-0.20);
     addMesh(handGroup, new THREE.BoxGeometry(0.10,0.08,0.38), 0xf9a825, 0,0.06,-0.40, -0.35);
     addMesh(handGroup, new THREE.BoxGeometry(0.18,0.16,0.16), metal, 0,-0.06,-0.58, 0.5);
-  }else if(t === 8){ // 砂バージ船
+  }else if(t === 8){
     addMesh(handGroup, new THREE.BoxGeometry(0.26,0.12,0.52), 0x00897b, 0,-0.05,-0.28);
     addMesh(handGroup, new THREE.BoxGeometry(0.16,0.12,0.20), 0xe0f2f1, 0,0.06,-0.24);
-  }else if(t === 9){ // 砂漠イーター
+  }else if(t === 9){
     addMesh(handGroup, new THREE.BoxGeometry(0.24,0.20,0.44), 0x43a047, 0,-0.02,-0.28);
     addMesh(handGroup, new THREE.BoxGeometry(0.20,0.06,0.18), 0xfff59d, 0,-0.12,-0.42);
-  }else if(t === 10){ // 軌道ガラスビーム
+  }else if(t === 10){
     addMesh(handGroup, new THREE.CylinderGeometry(0.08,0.08,0.48,12), 0xe3f2fd, 0,0,-0.28, Math.PI/2);
     addMesh(handGroup, new THREE.BoxGeometry(0.46,0.04,0.14), 0x42a5f5, 0,0,-0.24);
-  }else{ // ブラックホール掃除機
+  }else{
     addMesh(handGroup, new THREE.TorusGeometry(0.17,0.04,12,24), 0xce93d8, 0,-0.02,-0.42);
     addMesh(handGroup, new THREE.SphereGeometry(0.12,14,12), new THREE.MeshBasicMaterial({color:0x090012}), 0,-0.02,-0.42);
   }
@@ -377,15 +379,20 @@ function rebuildHandTool(){
 
 function updateBeaconPoints(){
   if(!beaconPoints) return;
-  const st = stage(), step = 4, coords = [];
-  for(let j=0;j<=GRID;j+=step) for(let i=0;i<=GRID;i+=step){
+  const coords = [];
+  let minDist = Infinity;
+  for(let j=0;j<=GRID;j++) for(let i=0;i<=GRID;i++){
     const h = heights[j*(GRID+1)+i];
-    if(h >= st.threshold * 0.55){
-      coords.push(-WORLD/2+i*CELL, h + 1.4, -WORLD/2+j*CELL);
+    if(h >= 0.025){
+      const x = -WORLD/2+i*CELL, z = -WORLD/2+j*CELL;
+      coords.push(x, h + 1.8, z);
+      const d = Math.hypot(x - player.x, z - player.z);
+      if(d < minDist) minDist = d;
     }
   }
   beaconPoints.geometry.setAttribute("position", new THREE.Float32BufferAttribute(coords, 3));
-  beaconPoints.material.color.setHex(st.beacon);
+  beaconPoints.material.color.setHex(stage().beacon);
+  return {count: coords.length/3, nearest: Number.isFinite(minDist) ? Math.round(minDist) : null};
 }
 
 function applyStageTheme(){
@@ -429,7 +436,7 @@ function initThree(){
 
   beaconPoints = new THREE.Points(
     new THREE.BufferGeometry(),
-    new THREE.PointsMaterial({color:0xffea00, size:3.2, transparent:true, opacity:0.9, depthWrite:false})
+    new THREE.PointsMaterial({color:0xffea00, size:4.0, transparent:true, opacity:0.95, depthWrite:false})
   );
   beaconPoints.visible = false;
   scene.add(beaconPoints);
@@ -547,7 +554,9 @@ function floater(text,xPct,yPct,color){
   $("floaters").appendChild(d); setTimeout(()=>d.remove(),1200);
 }
 function canAffordAnyUpgrade(){
-  return S.coins>=bagPrice() || S.coins>=speedPrice() || S.coins>=furnacePrice();
+  return (S.bagLv<MAX_UPG_LV && S.coins>=bagPrice())
+      || (S.speedLv<MAX_UPG_LV && S.coins>=speedPrice())
+      || (S.furnaceLv<MAX_UPG_LV && S.coins>=furnacePrice());
 }
 function updateHUD(){
   S.carried = Math.min(S.carried, bagCap());
@@ -571,7 +580,7 @@ function scoopOnce(){
   if(S.carried>=cap) return false;
   const p=digPoint();
   if(Math.abs(p.x)>DIG_BOUND||Math.abs(p.z)>DIG_BOUND) return false;
-  if(heightAt(p.x,p.z) < 0.06){
+  if(heightAt(p.x,p.z) < 0.025){
     const now=Date.now();
     if(now-lastNoSandToast>2600){ toast("ここはもう消えたよ。🔦探す か別の場所へ行こう"); lastNoSandToast=now; }
     return false;
@@ -643,10 +652,11 @@ $("nextStageBtn").onclick=()=>{
 };
 $("radarBtn").onclick=()=>{
   if(radarTimer > 0){ radarTimer = 0; if(beaconPoints) beaconPoints.visible = false; updateHUD(); return; }
-  radarTimer = 8.0;
-  updateBeaconPoints();
+  radarTimer = 10.0;
+  const info = updateBeaconPoints();
   if(beaconPoints) beaconPoints.visible = true;
-  toast("🔦 残っている場所を点滅表示中！", 1800);
+  if(!info || info.count === 0) toast("残りはもうないよ！", 2000);
+  else toast("🔦 残り "+info.count+" 箇所を点滅中（いちばん近い所まで "+info.nearest+"m）", 2600);
   updateHUD();
 };
 
@@ -655,37 +665,38 @@ function renderShop(){
   const list=$("shopList"); list.innerHTML="";
 
   const upgTitle=document.createElement("div"); upgTitle.className="shopSectionTitle";
-  upgTitle.textContent="⚡ アップグレード（緩やかインフレ・最初から購入可能）";
+  upgTitle.textContent="⚡ アップグレード（最大 Lv."+MAX_UPG_LV+"）";
   list.appendChild(upgTitle);
 
   const upgrades=[
     {
-      icon:"🎒", name:"バッグ容量アップ Lv."+S.bagLv,
-      desc:"容量 "+fmt(bagCap())+"粒 → "+fmt(Math.round(tool().cap*bagMult()*1.45))+"粒（×1.45）",
-      price:bagPrice(),
-      buy:()=>{ S.bagLv++; toast("🎒 バッグ容量がアップした！"); }
+      icon:"🎒", name:"バッグ容量アップ Lv."+S.bagLv+" / "+MAX_UPG_LV,
+      desc: S.bagLv>=MAX_UPG_LV ? "最大レベル到達！" : "容量 "+fmt(bagCap())+"粒 → "+fmt(Math.round(tool().cap*bagMult()*1.45))+"粒（×1.45）",
+      lv:S.bagLv, price:bagPrice(),
+      buy:()=>{ S.bagLv=clampLv(S.bagLv+1); toast("🎒 バッグ容量がアップした！"); }
     },
     {
-      icon:"👟", name:"足を速く Lv."+S.speedLv,
-      desc:"移動速度 "+moveSpeed().toFixed(1)+" → "+(moveSpeed()*1.18).toFixed(1),
-      price:speedPrice(),
-      buy:()=>{ S.speedLv++; toast("👟 移動速度がアップした！"); }
+      icon:"👟", name:"足を速く Lv."+S.speedLv+" / "+MAX_UPG_LV,
+      desc: S.speedLv>=MAX_UPG_LV ? "最大レベル到達！" : "移動速度 "+moveSpeed().toFixed(1)+" → "+(moveSpeed()*1.18).toFixed(1),
+      lv:S.speedLv, price:speedPrice(),
+      buy:()=>{ S.speedLv=clampLv(S.speedLv+1); toast("👟 移動速度がアップした！"); }
     },
     {
-      icon:"🔥", name:"窯を強化 Lv."+S.furnaceLv,
-      desc:"ガラス売値 ×"+sellRate().toFixed(2)+" → ×"+(sellRate()*1.45).toFixed(2),
-      price:furnacePrice(),
-      buy:()=>{ S.furnaceLv++; toast("🔥 窯の売値がアップした！"); }
+      icon:"🔥", name:"窯を強化 Lv."+S.furnaceLv+" / "+MAX_UPG_LV,
+      desc: S.furnaceLv>=MAX_UPG_LV ? "最大レベル到達！" : "ガラス売値 ×"+sellRate().toFixed(2)+" → ×"+(sellRate()*1.45).toFixed(2),
+      lv:S.furnaceLv, price:furnacePrice(),
+      buy:()=>{ S.furnaceLv=clampLv(S.furnaceLv+1); toast("🔥 窯の売値がアップした！"); }
     },
   ];
   upgrades.forEach(u=>{
+    const maxed = u.lv >= MAX_UPG_LV;
     const row=document.createElement("div"); row.className="shopItem upg";
     row.innerHTML='<div class="ic"><span style="font-size:28px">'+u.icon+'</span></div><div class="info"><div class="nm">'+u.name+'</div><div class="ds">'+u.desc+'</div></div>';
-    const btn=document.createElement("button"); btn.className="buyBtn";
-    btn.textContent="🪙 "+fmt(u.price);
-    btn.disabled=S.coins<u.price;
+    const btn=document.createElement("button"); btn.className="buyBtn"+(maxed?" owned":"");
+    btn.textContent=maxed?"MAX ✓":"🪙 "+fmt(u.price);
+    btn.disabled=maxed || S.coins<u.price;
     btn.onclick=()=>{
-      if(S.coins<u.price) return;
+      if(maxed || S.coins<u.price) return;
       S.coins-=u.price; u.buy();
       renderShop(); updateHUD(); save();
     };
@@ -809,9 +820,9 @@ function loop(now){
     if(radarTimer > 0 && beaconPoints){
       radarTimer = Math.max(0, radarTimer - dt);
       beaconPoints.visible = radarTimer > 0;
-      const pulse = 0.5 + 0.5 * Math.sin(now * 0.014);
-      beaconPoints.material.opacity = 0.25 + pulse * 0.75;
-      beaconPoints.material.size = 2.6 + pulse * 2.8;
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.016);
+      beaconPoints.material.opacity = 0.35 + pulse * 0.65;
+      beaconPoints.material.size = 3.5 + pulse * 4.5;
       if(radarTimer === 0) updateHUD();
     }
     if(handGroup){
