@@ -116,7 +116,7 @@
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.2.5</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.2.6</div>
 <div id="errBox"></div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
@@ -174,6 +174,7 @@ window.addEventListener("unhandledrejection", e => showErr(e.reason || e));
 <script>
 "use strict";
 const MAX_UPG_LV = 10;
+const NEAR_FLASH_RADIUS = 22;
 const TOOLS = [
   {name:"手",                  icon:"🖐️", scoop:1,      cap:10,      price:0,        radius:1.1, bg1:"#ffe0b2", bg2:"#8d6e63"},
   {name:"スプーン",            icon:"🥄", scoop:25,     cap:150,     price:40,       radius:1.3, bg1:"#eceff1", bg2:"#546e7a"},
@@ -197,14 +198,14 @@ const STAGES = [
   {
     id:"desert", name:"黄金の砂漠", icon:"🏜️", unit:"砂", totalGrains:1.6e12,
     sky:0x87c5e8, fog:0xc8cfd6, hemiSky:0xdbeeff, hemiGround:0x7d8288,
-    ground:[0.48,0.49,0.52], surface:[0.99,0.80,0.36], particle:0xf7d57c, beacon:0xffea00,
+    ground:[0.48,0.49,0.52], surface:[0.99,0.80,0.36], flash:[1.00,1.00,0.45], particle:0xf7d57c, beacon:0xffea00,
     threshold:0.25, ruinsHiddenY:-12,
     gen:(x,z)=> 1.6 + Math.sin(x*0.055)*Math.cos(z*0.045)*1.4 + Math.sin(x*0.13+z*0.09)*0.5
   },
   {
     id:"snow", name:"白銀の雪原", icon:"❄️", unit:"雪", totalGrains:4.8e12,
     sky:0xb8d8ea, fog:0xd7e6ef, hemiSky:0xeaf6ff, hemiGround:0x5f6b78,
-    ground:[0.34,0.38,0.44], surface:[0.95,0.98,1.00], particle:0xffffff, beacon:0x00e5ff,
+    ground:[0.34,0.38,0.44], surface:[0.95,0.98,1.00], flash:[0.35,1.00,1.00], particle:0xffffff, beacon:0x00e5ff,
     threshold:0.22, ruinsHiddenY:-12,
     gen:(x,z)=> 1.9 + Math.cos(x*0.045)*Math.sin(z*0.05)*1.55 + Math.sin(x*0.11-z*0.08)*0.45
   },
@@ -328,7 +329,7 @@ const remaining = () => isTerrainCleared() ? 0 : Math.max(1, Math.round(totalGra
 load();
 const canvas = document.getElementById("c");
 let renderer, scene, camera, hemiLight, terrain, terrainPos, ruins, fireLight, handGroup, beaconPoints, treasureSprites=[];
-let radarTimer = 0;
+let radarTimer = 0, flashPhase = 0;
 const player = {x:0, z:40, yaw:0, pitch:-0.12};
 const raycaster = new THREE.Raycaster();
 const centerNDC = new THREE.Vector2(0, 0);
@@ -397,9 +398,9 @@ function updateBeaconPoints(){
     const h = heights[j*(GRID+1)+i];
     if(h >= 0.025){
       const x = -WORLD/2+i*CELL, z = -WORLD/2+j*CELL;
-      coords.push(x, h + 1.8, z);
       const d = Math.hypot(x - player.x, z - player.z);
       if(d < minDist) minDist = d;
+      if(d > NEAR_FLASH_RADIUS * 0.75) coords.push(x, h + 1.8, z);
     }
   }
   beaconPoints.geometry.setAttribute("position", new THREE.Float32BufferAttribute(coords, 3));
@@ -418,7 +419,7 @@ function applyStageTheme(){
     const p=TREASURE_POS[i];
     sp.position.set(p[0], heightAt(p[0],p[1])+0.7, p[1]);
   });
-  refreshTerrain();
+  refreshTerrain(true);
   updateBeaconPoints();
 }
 
@@ -458,22 +459,46 @@ function initThree(){
   resize();
 }
 
-function refreshTerrain(){
+function refreshTerrain(updateNormals){
+  if(updateNormals === undefined) updateNormals = true;
   const W=GRID+1, col=terrain.geometry.attributes.color, st=stage();
-  const [gR,gG,gB]=st.ground, [sR,sG,sB]=st.surface;
-  for(let j=0;j<=GRID;j++) for(let i=0;i<=GRID;i++){
-    const idx=j*W+i, h=heights[idx];
-    terrainPos.setY(idx, h);
-    const nz = (((i*73+j*149)%19)/19 - 0.5) * 0.06;
-    if(h >= st.threshold){
-      const ridge = Math.min(1, h/3.4);
-      col.setXYZ(idx, sR - 0.11*ridge + nz, sG - 0.14*ridge + nz*0.8, sB - 0.08*ridge + nz*0.5);
-    }else{
-      col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
+  const [gR,gG,gB]=st.ground, [sR,sG,sB]=st.surface, [fR,fG,fB]=st.flash;
+  const flashing = radarTimer > 0 && flashPhase > 0;
+  for(let j=0;j<=GRID;j++){
+    const z = -WORLD/2 + j*CELL;
+    for(let i=0;i<=GRID;i++){
+      const idx=j*W+i, h=heights[idx];
+      if(updateNormals) terrainPos.setY(idx, h);
+      const nz = (((i*73+j*149)%19)/19 - 0.5) * 0.06;
+      if(h >= st.threshold){
+        const ridge = Math.min(1, h/3.4);
+        let r = sR - 0.11*ridge + nz, g = sG - 0.14*ridge + nz*0.8, b = sB - 0.08*ridge + nz*0.5;
+        if(flashing){
+          const x = -WORLD/2 + i*CELL;
+          const d = Math.hypot(x - player.x, z - player.z);
+          if(d <= NEAR_FLASH_RADIUS){
+            const mix = (1 - d / NEAR_FLASH_RADIUS) * flashPhase;
+            r = r*(1-mix) + fR*mix; g = g*(1-mix) + fG*mix; b = b*(1-mix) + fB*mix;
+          }
+        }
+        col.setXYZ(idx, r, g, b);
+      }else if(flashing && h >= 0.025){
+        const x = -WORLD/2 + i*CELL;
+        const d = Math.hypot(x - player.x, z - player.z);
+        if(d <= NEAR_FLASH_RADIUS){
+          const mix = (0.35 + 0.65 * (1 - d / NEAR_FLASH_RADIUS)) * flashPhase;
+          col.setXYZ(idx, gR*(1-mix) + fR*mix, gG*(1-mix) + fG*mix, gB*(1-mix) + fB*mix);
+        }else{
+          col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
+        }
+      }else{
+        col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
+      }
     }
   }
-  terrainPos.needsUpdate=true; col.needsUpdate=true;
-  terrain.geometry.computeVertexNormals();
+  if(updateNormals) terrainPos.needsUpdate=true;
+  col.needsUpdate=true;
+  if(updateNormals) terrain.geometry.computeVertexNormals();
 }
 
 function box(w,h,d,color,x,y,z,parent){
@@ -635,7 +660,7 @@ function scoopOnce(){
     const d=Math.hypot(-WORLD/2+i*CELL-p.x, -WORLD/2+j*CELL-p.z);
     if(d<=r){ const idx=j*(GRID+1)+i; heights[idx]=Math.max(0.0, heights[idx]-depth*Math.cos(d/r*Math.PI/2)); }
   }
-  refreshTerrain();
+  refreshTerrain(true);
   if(radarTimer > 0) updateBeaconPoints();
   spawnSand(p.x, heightAt(p.x,p.z)+0.2, p.z, S.tool>=5?10:5);
   floater("+"+fmt(amount)+"粒", 50, 54);
@@ -664,7 +689,7 @@ function sellAtFurnace(){
   updateHUD(); save();
 }
 function onClear(){
-  S.cleared=true; radarTimer=0; if(beaconPoints) beaconPoints.visible=false;
+  S.cleared=true; radarTimer=0; flashPhase=0; if(beaconPoints) beaconPoints.visible=false; refreshTerrain(false);
   const nextIdx=S.stageIndex+1;
   if(nextIdx<STAGES.length && !S.unlockedStages.includes(nextIdx)) S.unlockedStages.push(nextIdx);
   const min=Math.floor(S.playSec/60), sec=Math.floor(S.playSec%60);
@@ -691,12 +716,12 @@ $("nextStageBtn").onclick=()=>{
   switchStage((S.stageIndex+1) % STAGES.length);
 };
 $("radarBtn").onclick=()=>{
-  if(radarTimer > 0){ radarTimer = 0; if(beaconPoints) beaconPoints.visible = false; updateHUD(); return; }
+  if(radarTimer > 0){ radarTimer = 0; flashPhase = 0; if(beaconPoints) beaconPoints.visible = false; refreshTerrain(false); updateHUD(); return; }
   radarTimer = 10.0;
   const info = updateBeaconPoints();
   if(beaconPoints) beaconPoints.visible = true;
-  if(!info || info.count === 0) toast("残りはもうないよ！", 2000);
-  else toast("🔦 残り "+info.count+" 箇所を点滅中（いちばん近い所まで "+info.nearest+"m）", 2600);
+  if(!info || info.nearest === null) toast("残りはもうないよ！", 2000);
+  else toast("🔦 近づくと"+stage().unit+"自体が点滅！（いちばん近い所まで "+info.nearest+"m）", 2600);
   updateHUD();
 };
 
@@ -865,9 +890,11 @@ function loop(now){
       radarTimer = Math.max(0, radarTimer - dt);
       beaconPoints.visible = radarTimer > 0;
       const pulse = 0.5 + 0.5 * Math.sin(now * 0.016);
+      flashPhase = 0.5 + 0.5 * Math.sin(now * 0.018);
       beaconPoints.material.opacity = 0.35 + pulse * 0.65;
       beaconPoints.material.size = 3.5 + pulse * 4.5;
-      if(radarTimer === 0) updateHUD();
+      refreshTerrain(false);
+      if(radarTimer === 0){ flashPhase = 0; refreshTerrain(false); updateHUD(); }
     }
     if(handGroup){
       const swing = input.scooping ? Math.sin(now*0.025)*0.22 : Math.sin(now*0.004)*0.02;
