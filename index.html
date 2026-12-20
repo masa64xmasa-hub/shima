@@ -21,17 +21,19 @@
   #coins{background:rgba(40,20,5,.62);border-radius:12px;padding:7px 12px;font-size:18px;font-weight:900}
   .hbtn{background:rgba(40,20,5,.62);border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:7px 11px;font-size:14px;font-weight:900;cursor:pointer}
   .hbtn:active{transform:scale(.94)}
+  .hbtn.active{border-color:#80deea;background:rgba(0,131,143,.78);box-shadow:0 0 12px #80deea}
   #shopBtn.glow{border-color:#ffd54f;box-shadow:0 0 12px #ffd54f}
-  #furnaceArrow{top:calc(58px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));text-align:center;font-size:11px;font-weight:900}
+  #subControls{top:calc(56px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  #furnaceArrow{text-align:center;font-size:11px;font-weight:900}
   #furnaceArrow .arr{display:block;font-size:26px;line-height:1}
-  #toolView{right:calc(102px + env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom));width:78px;height:78px;border-radius:20px;background:rgba(30,18,8,.55);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transform-origin:80% 90%;pointer-events:none}
-  #toolView img{width:64px;height:64px;display:block}
+  #toolView{right:calc(102px + env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom));width:82px;height:82px;border-radius:22px;background:rgba(30,18,8,.58);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transform-origin:80% 90%;pointer-events:none}
+  #toolView img{width:70px;height:70px;display:block}
   #toolView.scooping{animation:scoopAnim .28s ease-in-out infinite}
   @keyframes scoopAnim{0%{transform:rotate(0) translateY(0)}45%{transform:rotate(-24deg) translateY(16px)}100%{transform:rotate(0) translateY(0)}}
   #scoopBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;border:4px solid rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,#ffca28,#f57c00);color:#fff;font-size:19px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5);box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer}
   #scoopBtn:active,#scoopBtn.held{transform:scale(.92)}
-  #toolName{right:calc(14px + env(safe-area-inset-right));bottom:calc(126px + env(safe-area-inset-bottom));background:rgba(40,20,5,.65);border-radius:10px;padding:4px 10px;font-size:12px;font-weight:900;text-align:center;display:flex;align-items:center;gap:5px}
-  #toolName img{width:18px;height:18px;display:block}
+  #toolName{right:calc(14px + env(safe-area-inset-right));bottom:calc(130px + env(safe-area-inset-bottom));background:rgba(40,20,5,.68);border-radius:10px;padding:4px 10px;font-size:12px;font-weight:900;text-align:center;display:flex;align-items:center;gap:6px}
+  #toolName img{width:20px;height:20px;display:block;border-radius:4px}
   #stickBase{width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);display:none;pointer-events:none;z-index:11;position:fixed}
   #stickKnob{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.75);position:absolute;left:31px;top:31px}
   #toast{top:16%;left:50%;transform:translateX(-50%);background:rgba(40,20,5,.8);border-radius:14px;padding:9px 18px;font-size:17px;font-weight:900;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:88vw}
@@ -49,14 +51,15 @@
   .shopSectionTitle{font-weight:900;font-size:13px;color:#6d4c41;margin:10px 0 6px}
   .shopItem{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ffe0b2;border-radius:14px;padding:8px 12px;margin-bottom:8px}
   .shopItem.upg{border-color:#ffcc80;background:#fffdf8}
-  .shopItem .ic{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fff6e5;border:1px solid #ffe0b2;flex-shrink:0}
-  .shopItem .ic img{width:38px;height:38px;display:block}
+  .shopItem .ic{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fff6e5;border:1px solid #ffe0b2;flex-shrink:0}
+  .shopItem .ic img{width:46px;height:46px;display:block}
   .shopItem .info{flex:1;min-width:0}
   .shopItem .nm{font-weight:900;font-size:15px}
   .shopItem .ds{font-size:11.5px;color:#8d6e63}
-  .buyBtn{background:linear-gradient(180deg,#ffb300,#f57c00);color:#fff;border:none;border-radius:11px;padding:9px 13px;font-weight:900;font-size:14px;cursor:pointer;white-space:nowrap}
+  .buyBtn{background:linear-gradient(180deg,#ffb300,#f57c00);color:#fff;border:none;border-radius:11px;padding:9px 12px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
   .buyBtn:disabled{background:#d7ccc8;color:#a1887f;cursor:default}
   .buyBtn.owned{background:#66bb6a}
+  .buyBtn.equip{background:linear-gradient(180deg,#4fc3f7,#0288d1)}
   .stageRow{display:flex;gap:8px;margin:8px 0 12px}
   .stageBtn{flex:1;background:#fff;border:2px solid #ffe0b2;border-radius:12px;padding:10px;font-weight:900;color:#4e342e;cursor:pointer}
   .stageBtn.active{border-color:#f57c00;background:#fff3e0}
@@ -91,17 +94,20 @@
 </div>
 <div class="hud" id="topRight">
   <div id="coins">🪙 0</div>
+  <button class="hbtn" id="radarBtn">🔦 探す</button>
   <button class="hbtn" id="shopBtn">🛒 ショップ</button>
   <button class="hbtn" id="menuBtn">☰</button>
 </div>
-<div class="hud" id="furnaceArrow"><span class="arr" id="arrowIcon">⬆️</span>窯 <span id="furnaceDist"></span></div>
+<div class="hud" id="subControls">
+  <div id="furnaceArrow"><span class="arr" id="arrowIcon">⬆️</span>窯 <span id="furnaceDist"></span></div>
+</div>
 <div class="hud" id="toolName"><img id="toolNameImg" alt=""><span>手</span></div>
 <div class="hud" id="toolView"><img id="toolViewImg" alt=""></div>
 <button class="hud" id="scoopBtn">掬う</button>
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.2.2</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.2.3</div>
 <div id="errBox"></div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
@@ -159,18 +165,18 @@ window.addEventListener("unhandledrejection", e => showErr(e.reason || e));
 <script>
 "use strict";
 const TOOLS = [
-  {name:"手",                  icon:"🖐️", scoop:1,      cap:10,      price:0,        radius:1.1, accent:"#f2c49b"},
-  {name:"スプーン",            icon:"🥄", scoop:25,     cap:150,     price:40,       radius:1.3, accent:"#cfd8dc"},
-  {name:"シャベル",            icon:"⛏️", scoop:400,    cap:4000,    price:900,      radius:1.7, accent:"#90a4ae"},
-  {name:"バケツ",              icon:"🪣", scoop:6000,   cap:60000,   price:12000,    radius:2.1, accent:"#4fc3f7"},
-  {name:"一輪車",              icon:"🛒", scoop:90000,  cap:900000,  price:180000,   radius:2.6, accent:"#ff8a65"},
-  {name:"掃除機",              icon:"🌀", scoop:1.5e6,  cap:1.5e7,   price:3e6,      radius:3.2, accent:"#7986cb"},
-  {name:"砂吸引車",            icon:"🚛", scoop:2.5e7,  cap:2.5e8,   price:5e7,      radius:4.0, accent:"#ffb74d"},
-  {name:"巨大掘削機",          icon:"🏗️", scoop:4e8,    cap:4e9,     price:8e8,      radius:5.0, accent:"#ffd54f"},
-  {name:"砂バージ船",          icon:"🚢", scoop:6e9,    cap:6e10,    price:1.2e10,   radius:6.5, accent:"#4db6ac"},
-  {name:"砂漠イーター",        icon:"🦖", scoop:9e10,   cap:9e11,    price:1.8e11,   radius:8.5, accent:"#81c784"},
-  {name:"軌道ガラスビーム",    icon:"🛰️", scoop:1.2e12, cap:1.6e12,  price:1.5e12,   radius:12,  accent:"#64b5f6"},
-  {name:"ブラックホール掃除機", icon:"🕳️", scoop:8e12,  cap:1.6e12,  price:4e12,     radius:16,  accent:"#ba68c8"},
+  {name:"手",                  icon:"🖐️", scoop:1,      cap:10,      price:0,        radius:1.1, bg1:"#ffe0b2", bg2:"#8d6e63"},
+  {name:"スプーン",            icon:"🥄", scoop:25,     cap:150,     price:40,       radius:1.3, bg1:"#eceff1", bg2:"#546e7a"},
+  {name:"シャベル",            icon:"⛏️", scoop:400,    cap:4000,    price:900,      radius:1.7, bg1:"#cfd8dc", bg2:"#37474f"},
+  {name:"バケツ",              icon:"🪣", scoop:6000,   cap:60000,   price:12000,    radius:2.1, bg1:"#b3e5fc", bg2:"#0277bd"},
+  {name:"一輪車",              icon:"🛒", scoop:90000,  cap:900000,  price:180000,   radius:2.6, bg1:"#ffccbc", bg2:"#d84315"},
+  {name:"掃除機",              icon:"🌀", scoop:1.5e6,  cap:1.5e7,   price:3e6,      radius:3.2, bg1:"#c5cae9", bg2:"#283593"},
+  {name:"砂吸引車",            icon:"🚛", scoop:2.5e7,  cap:2.5e8,   price:5e7,      radius:4.0, bg1:"#ffe082", bg2:"#ef6c00"},
+  {name:"巨大掘削機",          icon:"🏗️", scoop:4e8,    cap:4e9,     price:8e8,      radius:5.0, bg1:"#fff59d", bg2:"#f9a825"},
+  {name:"砂バージ船",          icon:"🚢", scoop:6e9,    cap:6e10,    price:1.2e10,   radius:6.5, bg1:"#b2dfdb", bg2:"#00695c"},
+  {name:"砂漠イーター",        icon:"🦖", scoop:9e10,   cap:9e11,    price:1.8e11,   radius:8.5, bg1:"#c8e6c9", bg2:"#2e7d32"},
+  {name:"軌道ガラスビーム",    icon:"🛰️", scoop:1.2e12, cap:1.6e12,  price:1.5e12,   radius:12,  bg1:"#bbdefb", bg2:"#1565c0"},
+  {name:"ブラックホール掃除機", icon:"🕳️", scoop:8e12,  cap:1.6e12,  price:4e12,     radius:16,  bg1:"#e1bee7", bg2:"#4a148c"},
 ];
 const TREASURES = [
   ["🪙","古代コイン"],["🏺","壺"],["🪔","ランプ"],["💎","宝石"],["👑","王冠"],
@@ -181,14 +187,14 @@ const STAGES = [
   {
     id:"desert", name:"黄金の砂漠", icon:"🏜️", unit:"砂", totalGrains:1.6e12,
     sky:0x87c5e8, fog:0xc8cfd6, hemiSky:0xdbeeff, hemiGround:0x7d8288,
-    ground:[0.48,0.49,0.52], surface:[0.99,0.80,0.36], particle:0xf7d57c,
+    ground:[0.48,0.49,0.52], surface:[0.99,0.80,0.36], particle:0xf7d57c, beacon:0xffea00,
     threshold:0.25, ruinsHiddenY:-12,
     gen:(x,z)=> 1.6 + Math.sin(x*0.055)*Math.cos(z*0.045)*1.4 + Math.sin(x*0.13+z*0.09)*0.5
   },
   {
     id:"snow", name:"白銀の雪原", icon:"❄️", unit:"雪", totalGrains:4.8e12,
     sky:0xb8d8ea, fog:0xd7e6ef, hemiSky:0xeaf6ff, hemiGround:0x5f6b78,
-    ground:[0.34,0.38,0.44], surface:[0.95,0.98,1.00], particle:0xffffff,
+    ground:[0.34,0.38,0.44], surface:[0.95,0.98,1.00], particle:0xffffff, beacon:0x00e5ff,
     threshold:0.22, ruinsHiddenY:-12,
     gen:(x,z)=> 1.9 + Math.cos(x*0.045)*Math.sin(z*0.05)*1.55 + Math.sin(x*0.11-z*0.08)*0.45
   },
@@ -199,12 +205,26 @@ const FURNACE = {x:0, z:50};
 const MOVE_BOUND = WORLD/2 - 0.8;
 const DIG_BOUND  = WORLD/2 + 0.6;
 
-function toolSvgDataUrl(i){
+function toolArtSvg(i){
   const t = TOOLS[i] || TOOLS[0];
+  const arts = [
+    `<circle cx="48" cy="54" r="22" fill="#f2c49b"/><rect x="30" y="24" width="7" height="24" rx="3.5" fill="#f2c49b"/><rect x="40" y="20" width="7" height="26" rx="3.5" fill="#f2c49b"/><rect x="50" y="22" width="7" height="24" rx="3.5" fill="#f2c49b"/><rect x="59" y="30" width="7" height="20" rx="3.5" fill="#e5b085"/>`,
+    `<ellipse cx="58" cy="36" rx="16" ry="10" transform="rotate(-35 58 36)" fill="#fff"/><rect x="24" y="56" width="32" height="7" rx="3.5" transform="rotate(-35 24 56)" fill="#90a4ae"/>`,
+    `<rect x="22" y="60" width="44" height="8" rx="4" transform="rotate(-40 22 60)" fill="#8d6e63"/><path d="M52 20 L76 44 L64 52 L44 32 Z" fill="#cfd8dc"/>`,
+    `<path d="M28 32 H68 L62 72 H34 Z" fill="#29b6f6"/><ellipse cx="48" cy="32" rx="20" ry="6" fill="#81d4fa"/><path d="M32 32 Q48 12 64 32" fill="none" stroke="#e0f7fa" stroke-width="5"/>`,
+    `<path d="M24 44 H66 L58 64 H32 Z" fill="#ff7043"/><circle cx="68" cy="66" r="10" fill="none" stroke="#37474f" stroke-width="5"/><circle cx="36" cy="70" r="7" fill="#37474f"/>`,
+    `<circle cx="48" cy="48" r="24" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="14 8"/><circle cx="48" cy="48" r="9" fill="#80deea"/>`,
+    `<rect x="20" y="36" width="42" height="26" rx="5" fill="#ffa726"/><rect x="60" y="44" width="18" height="18" rx="3" fill="#ffe082"/><circle cx="34" cy="66" r="7" fill="#263238"/><circle cx="66" cy="66" r="7" fill="#263238"/>`,
+    `<rect x="22" y="54" width="46" height="16" rx="5" fill="#455a64"/><path d="M34 54 L46 22 L66 32" fill="none" stroke="#ffd54f" stroke-width="7" stroke-linejoin="round"/>`,
+    `<path d="M18 52 H78 L68 70 H28 Z" fill="#00897b"/><rect x="34" y="34" width="26" height="18" rx="3" fill="#e0f2f1"/>`,
+    `<path d="M22 64 Q36 26 62 34 L76 48 L56 54 L48 70 Z" fill="#43a047"/><circle cx="60" cy="40" r="4" fill="#fff59d"/>`,
+    `<rect x="36" y="22" width="24" height="52" rx="6" fill="#e3f2fd"/><rect x="18" y="38" width="18" height="16" rx="3" fill="#42a5f5"/><rect x="60" y="38" width="18" height="16" rx="3" fill="#42a5f5"/>`,
+    `<circle cx="48" cy="48" r="25" fill="#1a002b" stroke="#ce93d8" stroke-width="5"/><circle cx="48" cy="48" r="13" fill="#000"/>`,
+  ];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
-    <defs><radialGradient id="g" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="${t.accent}"/><stop offset="100%" stop-color="#3e2723"/></radialGradient></defs>
-    <rect x="6" y="6" width="84" height="84" rx="22" fill="url(#g)" stroke="#fff8e1" stroke-width="4"/>
-    <text x="48" y="63" font-size="48" text-anchor="middle">${t.icon}</text>
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${t.bg1}"/><stop offset="100%" stop-color="${t.bg2}"/></linearGradient></defs>
+    <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#bg)" stroke="#fff" stroke-width="3.5"/>
+    ${arts[i] || arts[0]}
   </svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
@@ -220,7 +240,7 @@ const totalGrains = () => stage().totalGrains;
 
 function freshState(){
   return {
-    coins:0, tool:0, furnaceLv:0, speedLv:0, bagLv:0, carried:0, removed:0,
+    coins:0, tool:0, unlockedTools:[0], furnaceLv:0, speedLv:0, bagLv:0, carried:0, removed:0,
     trips:0, panes:0, treasures:[], playSec:0, cleared:false,
     stageIndex:0, unlockedStages:[0], stageHeights:{}
   };
@@ -271,6 +291,9 @@ function load(){
   }catch(e){}
   S.stageIndex = Math.max(0, Math.min(STAGES.length-1, S.stageIndex|0));
   S.tool = Math.max(0, Math.min(TOOLS.length-1, S.tool|0));
+  if(!Array.isArray(S.unlockedTools) || !S.unlockedTools.length) S.unlockedTools=[0];
+  if(!S.unlockedTools.includes(0)) S.unlockedTools.unshift(0);
+  for(let i=0;i<=S.tool;i++) if(!S.unlockedTools.includes(i)) S.unlockedTools.push(i);
   S.bagLv = Math.max(0, S.bagLv|0);
   S.speedLv = Math.max(0, S.speedLv|0);
   S.furnaceLv = Math.max(0, S.furnaceLv|0);
@@ -292,43 +315,77 @@ const remaining = () => isTerrainCleared() ? 0 : Math.max(1, Math.round(totalGra
 
 load();
 const canvas = document.getElementById("c");
-let renderer, scene, camera, hemiLight, terrain, terrainPos, ruins, fireLight, handGroup, toolMesh, treasureSprites=[];
+let renderer, scene, camera, hemiLight, terrain, terrainPos, ruins, fireLight, handGroup, beaconPoints, treasureSprites=[];
+let radarTimer = 0;
 const player = {x:0, z:40, yaw:0, pitch:-0.12};
+
+function addMesh(parent, geo, color, x, y, z, rx, ry, rz){
+  const mat = typeof color === "number" ? new THREE.MeshLambertMaterial({color}) : color;
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x||0, y||0, z||0);
+  if(rx||ry||rz) m.rotation.set(rx||0, ry||0, rz||0);
+  parent.add(m);
+  return m;
+}
 
 function rebuildHandTool(){
   if(!handGroup) return;
   while(handGroup.children.length) handGroup.remove(handGroup.children[0]);
-  const skinMat = new THREE.MeshLambertMaterial({color:0xf2c49b});
-  const palm = new THREE.Mesh(new THREE.BoxGeometry(0.16,0.12,0.18), skinMat);
-  palm.position.set(0,0,0);
-  handGroup.add(palm);
+  const skin = 0xf2c49b, wood = 0x8d6e63, metal = 0xd0d8e0, dark = 0x263238;
+  const t = S.tool;
 
-  const t = tool();
-  const mat = new THREE.MeshLambertMaterial({color:t.accent});
-  if(S.tool === 0){
-    for(let f=0;f<4;f++){
-      const finger = new THREE.Mesh(new THREE.BoxGeometry(0.034,0.11,0.038), skinMat);
-      finger.position.set(-0.055+f*0.037, -0.02, -0.10);
-      handGroup.add(finger);
-    }
-  }else if(S.tool === 1 || S.tool === 2){
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,0.48,8), new THREE.MeshLambertMaterial({color:0x8d6e63}));
-    shaft.rotation.x = Math.PI/2.4; shaft.position.set(0,0.04,-0.22);
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.18,0.03,S.tool===2?0.24:0.16), mat);
-    blade.position.set(0,-0.04,-0.44);
-    handGroup.add(shaft, blade);
-  }else if(S.tool === 3 || S.tool === 4){
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.12,0.22,12), mat);
-    body.position.set(0,-0.03,-0.26);
-    handGroup.add(body);
-  }else{
-    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.14,0.46,12), mat);
-    barrel.rotation.x = Math.PI/2; barrel.position.set(0,-0.02,-0.28);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13,0.025,8,16), new THREE.MeshBasicMaterial({color:0xffe082}));
-    ring.position.set(0,-0.02,-0.51);
-    handGroup.add(barrel, ring);
+  if(t === 0){ // 手
+    addMesh(handGroup, new THREE.BoxGeometry(0.18,0.12,0.18), skin, 0,0,0);
+    for(let f=0;f<4;f++) addMesh(handGroup, new THREE.BoxGeometry(0.034,0.11,0.038), skin, -0.058+f*0.038, -0.02, -0.10);
+  }else if(t === 1){ // スプーン
+    addMesh(handGroup, new THREE.BoxGeometry(0.14,0.1,0.12), skin, 0,0.03,0.04);
+    addMesh(handGroup, new THREE.CylinderGeometry(0.015,0.015,0.34,8), metal, 0,0.01,-0.14, Math.PI/2.4);
+    addMesh(handGroup, new THREE.SphereGeometry(0.085,12,8,0,Math.PI*2,0,Math.PI/2), 0xffffff, 0,-0.04,-0.32, Math.PI);
+  }else if(t === 2){ // シャベル
+    addMesh(handGroup, new THREE.CylinderGeometry(0.022,0.022,0.52,8), wood, 0,0.04,-0.22, Math.PI/2.5);
+    addMesh(handGroup, new THREE.BoxGeometry(0.22,0.03,0.26), metal, 0,-0.05,-0.46, 0.35);
+  }else if(t === 3){ // バケツ
+    addMesh(handGroup, new THREE.CylinderGeometry(0.17,0.12,0.24,14), 0x29b6f6, 0,-0.04,-0.28);
+    addMesh(handGroup, new THREE.TorusGeometry(0.15,0.018,8,16), 0xe0f7fa, 0,0.08,-0.28, Math.PI/2);
+  }else if(t === 4){ // 一輪車
+    addMesh(handGroup, new THREE.BoxGeometry(0.32,0.14,0.36), 0xff7043, 0,-0.04,-0.30, 0.15);
+    addMesh(handGroup, new THREE.TorusGeometry(0.09,0.03,8,14), dark, 0,-0.12,-0.50, 0, Math.PI/2);
+  }else if(t === 5){ // 掃除機
+    addMesh(handGroup, new THREE.CylinderGeometry(0.11,0.14,0.38,14), 0x5c6bc0, 0,0,-0.26, Math.PI/2);
+    addMesh(handGroup, new THREE.TorusGeometry(0.14,0.03,8,16), 0x80deea, 0,0,-0.46);
+  }else if(t === 6){ // 砂吸引車
+    addMesh(handGroup, new THREE.BoxGeometry(0.28,0.18,0.38), 0xffa726, 0,-0.03,-0.26);
+    addMesh(handGroup, new THREE.CylinderGeometry(0.07,0.09,0.24,10), dark, 0,-0.06,-0.50, Math.PI/2);
+  }else if(t === 7){ // 巨大掘削機
+    addMesh(handGroup, new THREE.BoxGeometry(0.30,0.16,0.28), 0xffd54f, 0,-0.05,-0.20);
+    addMesh(handGroup, new THREE.BoxGeometry(0.10,0.08,0.38), 0xf9a825, 0,0.06,-0.40, -0.35);
+    addMesh(handGroup, new THREE.BoxGeometry(0.18,0.16,0.16), metal, 0,-0.06,-0.58, 0.5);
+  }else if(t === 8){ // 砂バージ船
+    addMesh(handGroup, new THREE.BoxGeometry(0.26,0.12,0.52), 0x00897b, 0,-0.05,-0.28);
+    addMesh(handGroup, new THREE.BoxGeometry(0.16,0.12,0.20), 0xe0f2f1, 0,0.06,-0.24);
+  }else if(t === 9){ // 砂漠イーター
+    addMesh(handGroup, new THREE.BoxGeometry(0.24,0.20,0.44), 0x43a047, 0,-0.02,-0.28);
+    addMesh(handGroup, new THREE.BoxGeometry(0.20,0.06,0.18), 0xfff59d, 0,-0.12,-0.42);
+  }else if(t === 10){ // 軌道ガラスビーム
+    addMesh(handGroup, new THREE.CylinderGeometry(0.08,0.08,0.48,12), 0xe3f2fd, 0,0,-0.28, Math.PI/2);
+    addMesh(handGroup, new THREE.BoxGeometry(0.46,0.04,0.14), 0x42a5f5, 0,0,-0.24);
+  }else{ // ブラックホール掃除機
+    addMesh(handGroup, new THREE.TorusGeometry(0.17,0.04,12,24), 0xce93d8, 0,-0.02,-0.42);
+    addMesh(handGroup, new THREE.SphereGeometry(0.12,14,12), new THREE.MeshBasicMaterial({color:0x090012}), 0,-0.02,-0.42);
   }
-  toolMesh = handGroup;
+}
+
+function updateBeaconPoints(){
+  if(!beaconPoints) return;
+  const st = stage(), step = 4, coords = [];
+  for(let j=0;j<=GRID;j+=step) for(let i=0;i<=GRID;i+=step){
+    const h = heights[j*(GRID+1)+i];
+    if(h >= st.threshold * 0.55){
+      coords.push(-WORLD/2+i*CELL, h + 1.4, -WORLD/2+j*CELL);
+    }
+  }
+  beaconPoints.geometry.setAttribute("position", new THREE.Float32BufferAttribute(coords, 3));
+  beaconPoints.material.color.setHex(st.beacon);
 }
 
 function applyStageTheme(){
@@ -343,6 +400,7 @@ function applyStageTheme(){
     sp.position.set(p[0], heightAt(p[0],p[1])+0.7, p[1]);
   });
   refreshTerrain();
+  updateBeaconPoints();
 }
 
 function initThree(){
@@ -368,6 +426,13 @@ function initThree(){
   geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(terrainPos.count*3), 3));
   terrain = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({vertexColors:true}));
   scene.add(terrain);
+
+  beaconPoints = new THREE.Points(
+    new THREE.BufferGeometry(),
+    new THREE.PointsMaterial({color:0xffea00, size:3.2, transparent:true, opacity:0.9, depthWrite:false})
+  );
+  beaconPoints.visible = false;
+  scene.add(beaconPoints);
 
   buildFurnace(); buildRuins(); buildDecor(); buildTreasures();
   applyStageTheme();
@@ -466,13 +531,13 @@ function resize(){
 
 const $=id=>document.getElementById(id);
 const tool=()=>TOOLS[S.tool];
-const bagMult=()=>Math.pow(1.5, S.bagLv);
+const bagMult=()=>Math.pow(1.45, S.bagLv);
 const bagCap=()=>Math.round(tool().cap * bagMult());
-const sellRate=()=>Math.pow(1.6, S.furnaceLv);
-const moveSpeed=()=>7.5 * Math.pow(1.22, S.speedLv);
-const bagPrice=()=>Math.round(120 * Math.pow(4.2, S.bagLv));
-const speedPrice=()=>Math.round(180 * Math.pow(4.5, S.speedLv));
-const furnacePrice=()=>Math.round(260 * Math.pow(5.5, S.furnaceLv));
+const sellRate=()=>Math.pow(1.45, S.furnaceLv);
+const moveSpeed=()=>7.5 * Math.pow(1.18, S.speedLv);
+const bagPrice=()=>Math.round(80 * Math.pow(1.85, S.bagLv));
+const speedPrice=()=>Math.round(100 * Math.pow(1.8, S.speedLv));
+const furnacePrice=()=>Math.round(140 * Math.pow(2.0, S.furnaceLv));
 
 let toastTimer=null;
 function toast(msg,ms){ const t=$("toast"); t.textContent=msg; t.style.opacity=1; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.opacity=0,ms||2200); }
@@ -492,10 +557,11 @@ function updateHUD(){
   const cap=bagCap();
   $("carry").textContent = tool().icon+" "+fmt(S.carried)+" / "+fmt(cap)+" 粒"+(S.carried>=cap?" 満タン！":"");
   $("carryBar").style.width = Math.min(100,S.carried/cap*100)+"%";
-  $("toolName").innerHTML = '<img src="'+toolSvgDataUrl(S.tool)+'" alt=""><span>'+tool().name+'</span>';
-  $("toolViewImg").src = toolSvgDataUrl(S.tool);
+  $("toolName").innerHTML = '<img src="'+toolArtSvg(S.tool)+'" alt=""><span>'+tool().name+'</span>';
+  $("toolViewImg").src = toolArtSvg(S.tool);
   const next=TOOLS[S.tool+1];
   $("shopBtn").classList.toggle("glow", !!(next && S.coins>=next.price) || canAffordAnyUpgrade());
+  $("radarBtn").classList.toggle("active", radarTimer > 0);
   $("objective").textContent = S.cleared ? "🏛️ 遺跡出現！次ステージも遊べるよ" : S.carried>=cap ? "満タン！窯へ運ぼう🔥" : st.icon+" "+st.name+"を消そう！";
 }
 function digPoint(){ const dist=2.6+tool().radius*0.35; return {x:player.x-Math.sin(player.yaw)*dist, z:player.z-Math.cos(player.yaw)*dist}; }
@@ -507,7 +573,7 @@ function scoopOnce(){
   if(Math.abs(p.x)>DIG_BOUND||Math.abs(p.z)>DIG_BOUND) return false;
   if(heightAt(p.x,p.z) < 0.06){
     const now=Date.now();
-    if(now-lastNoSandToast>2600){ toast("ここはもう消えたよ。別の場所へ行こう"); lastNoSandToast=now; }
+    if(now-lastNoSandToast>2600){ toast("ここはもう消えたよ。🔦探す か別の場所へ行こう"); lastNoSandToast=now; }
     return false;
   }
   const amount=Math.min(tool().scoop, cap-S.carried);
@@ -521,6 +587,7 @@ function scoopOnce(){
     if(d<=r){ const idx=j*(GRID+1)+i; heights[idx]=Math.max(0.0, heights[idx]-depth*Math.cos(d/r*Math.PI/2)); }
   }
   refreshTerrain();
+  if(radarTimer > 0) updateBeaconPoints();
   spawnSand(p.x, heightAt(p.x,p.z)+0.2, p.z, S.tool>=5?10:5);
   floater("+"+fmt(amount)+"粒", 52+Math.random()*8, 58);
   checkTreasures(p);
@@ -548,7 +615,7 @@ function sellAtFurnace(){
   updateHUD(); save();
 }
 function onClear(){
-  S.cleared=true;
+  S.cleared=true; radarTimer=0; if(beaconPoints) beaconPoints.visible=false;
   const nextIdx=S.stageIndex+1;
   if(nextIdx<STAGES.length && !S.unlockedStages.includes(nextIdx)) S.unlockedStages.push(nextIdx);
   const min=Math.floor(S.playSec/60), sec=Math.floor(S.playSec%60);
@@ -574,31 +641,39 @@ $("nextStageBtn").onclick=()=>{
   $("clearOverlay").classList.remove("open");
   switchStage((S.stageIndex+1) % STAGES.length);
 };
+$("radarBtn").onclick=()=>{
+  if(radarTimer > 0){ radarTimer = 0; if(beaconPoints) beaconPoints.visible = false; updateHUD(); return; }
+  radarTimer = 8.0;
+  updateBeaconPoints();
+  if(beaconPoints) beaconPoints.visible = true;
+  toast("🔦 残っている場所を点滅表示中！", 1800);
+  updateHUD();
+};
 
 function renderShop(){
   $("shopCoins").textContent="所持コイン: 🪙 "+fmt(S.coins)+" ／ バッグ: "+fmt(S.carried)+" / "+fmt(bagCap())+" 粒";
   const list=$("shopList"); list.innerHTML="";
 
   const upgTitle=document.createElement("div"); upgTitle.className="shopSectionTitle";
-  upgTitle.textContent="⚡ アップグレード（最初から購入可能）";
+  upgTitle.textContent="⚡ アップグレード（緩やかインフレ・最初から購入可能）";
   list.appendChild(upgTitle);
 
   const upgrades=[
     {
       icon:"🎒", name:"バッグ容量アップ Lv."+S.bagLv,
-      desc:"容量 "+fmt(bagCap())+"粒 → "+fmt(Math.round(tool().cap*bagMult()*1.5))+"粒（×1.5）",
+      desc:"容量 "+fmt(bagCap())+"粒 → "+fmt(Math.round(tool().cap*bagMult()*1.45))+"粒（×1.45）",
       price:bagPrice(),
       buy:()=>{ S.bagLv++; toast("🎒 バッグ容量がアップした！"); }
     },
     {
       icon:"👟", name:"足を速く Lv."+S.speedLv,
-      desc:"移動速度 "+moveSpeed().toFixed(1)+" → "+(moveSpeed()*1.22).toFixed(1),
+      desc:"移動速度 "+moveSpeed().toFixed(1)+" → "+(moveSpeed()*1.18).toFixed(1),
       price:speedPrice(),
       buy:()=>{ S.speedLv++; toast("👟 移動速度がアップした！"); }
     },
     {
       icon:"🔥", name:"窯を強化 Lv."+S.furnaceLv,
-      desc:"ガラス売値 ×"+sellRate().toFixed(2)+" → ×"+(sellRate()*1.6).toFixed(2),
+      desc:"ガラス売値 ×"+sellRate().toFixed(2)+" → ×"+(sellRate()*1.45).toFixed(2),
       price:furnacePrice(),
       buy:()=>{ S.furnaceLv++; toast("🔥 窯の売値がアップした！"); }
     },
@@ -618,23 +693,29 @@ function renderShop(){
   });
 
   const toolTitle=document.createElement("div"); toolTitle.className="shopSectionTitle";
-  toolTitle.textContent="🛠️ 道具（手もいつでも装備可能）";
+  toolTitle.textContent="🛠️ 道具（購入済みは何度でも切り替え可能）";
   list.appendChild(toolTitle);
 
   TOOLS.forEach((t,i)=>{
-    const owned=S.tool===i, unlocked=S.tool>=i || i===0, isNext=S.tool===i-1;
+    const equipped=S.tool===i, owned=S.unlockedTools.includes(i);
+    const nextLockedIndex = TOOLS.findIndex((_,idx)=>!S.unlockedTools.includes(idx));
+    const canBuy = !owned && i === nextLockedIndex;
     const row=document.createElement("div"); row.className="shopItem";
-    row.innerHTML='<div class="ic"><img src="'+toolSvgDataUrl(i)+'" alt=""></div><div class="info"><div class="nm">'+t.name+'</div><div class="ds">1回 '+fmt(t.scoop)+'粒 ／ 基礎容量 '+fmt(t.cap)+'粒</div></div>';
-    const btn=document.createElement("button"); btn.className="buyBtn"+(owned?" owned":"");
-    if(owned){ btn.textContent="装備中 ✓"; btn.disabled=true; }
-    else if(i===0){ btn.textContent="装備する"; btn.disabled=false; btn.onclick=()=>{ S.tool=0; S.carried=Math.min(S.carried,bagCap()); rebuildHandTool(); renderShop(); updateHUD(); save(); }; }
-    else if(unlocked){ btn.textContent="装備する"; btn.disabled=false; btn.onclick=()=>{ S.tool=i; S.carried=Math.min(S.carried,bagCap()); rebuildHandTool(); renderShop(); updateHUD(); save(); }; }
-    else{
-      btn.textContent=(!isNext?"🔒 ":"")+"🪙 "+fmt(t.price);
-      btn.disabled=!isNext||S.coins<t.price;
+    row.innerHTML='<div class="ic"><img src="'+toolArtSvg(i)+'" alt=""></div><div class="info"><div class="nm">'+t.name+'</div><div class="ds">1回 '+fmt(t.scoop)+'粒 ／ 基礎容量 '+fmt(t.cap)+'粒</div></div>';
+    const btn=document.createElement("button");
+    if(equipped){
+      btn.className="buyBtn owned"; btn.textContent="装備中 ✓"; btn.disabled=true;
+    }else if(owned){
+      btn.className="buyBtn equip"; btn.textContent="装備する"; btn.disabled=false;
+      btn.onclick=()=>{ S.tool=i; S.carried=Math.min(S.carried,bagCap()); rebuildHandTool(); renderShop(); updateHUD(); save(); };
+    }else{
+      btn.className="buyBtn"; btn.textContent=(!canBuy?"🔒 ":"")+"🪙 "+fmt(t.price);
+      btn.disabled=!canBuy || S.coins<t.price;
       btn.onclick=()=>{
-        if(S.coins<t.price||!isNext) return;
-        S.coins-=t.price; S.tool=i; S.carried=Math.min(S.carried,bagCap());
+        if(!canBuy || S.coins<t.price) return;
+        S.coins-=t.price;
+        if(!S.unlockedTools.includes(i)) S.unlockedTools.push(i);
+        S.tool=i; S.carried=Math.min(S.carried,bagCap());
         rebuildHandTool(); renderShop(); updateHUD(); save();
       };
     }
@@ -725,6 +806,14 @@ function loop(now){
     treasureSprites.forEach((sp,i)=>{ const p=TREASURE_POS[i]; const near=Math.hypot(p[0]-player.x,p[1]-player.z)<13; sp.visible=near&&!S.treasures.includes(i); if(sp.visible) sp.position.y=heightAt(p[0],p[1])+0.8+Math.sin(now/350+i)*0.18; });
     ruins.position.y += ((S.cleared?0:stage().ruinsHiddenY) - ruins.position.y)*Math.min(1,dt*2.2);
     if(fireLight) fireLight.intensity=1.4+Math.sin(now/90)*0.35+Math.random()*0.15;
+    if(radarTimer > 0 && beaconPoints){
+      radarTimer = Math.max(0, radarTimer - dt);
+      beaconPoints.visible = radarTimer > 0;
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.014);
+      beaconPoints.material.opacity = 0.25 + pulse * 0.75;
+      beaconPoints.material.size = 2.6 + pulse * 2.8;
+      if(radarTimer === 0) updateHUD();
+    }
     if(handGroup){
       const swing = input.scooping ? Math.sin(now*0.025)*0.22 : Math.sin(now*0.004)*0.02;
       handGroup.position.set(0.36, -0.32 - (input.scooping?0.06:0), -0.52 - (input.scooping?0.08:0));
