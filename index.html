@@ -19,29 +19,32 @@
   #crosshair.ready .dot{background:#66bb6a}
   #crosshair.snap .dot{background:#4fc3f7}
   #crosshair.hit{transform:translate(-50%,-50%) scale(1.22)}
-  #topLeft{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));background:rgba(40,20,5,.62);border-radius:12px;padding:6px 10px;min-width:165px}
-  #grains{font-size:19px;font-weight:900;line-height:1.1}
+  #topLeft{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));background:rgba(40,20,5,.62);border-radius:12px;padding:6px 10px;min-width:175px}
+  #grains{font-size:18px;font-weight:900;line-height:1.1}
   #grains small{font-size:11px;font-weight:700;opacity:.9}
   #carryBarWrap{height:9px;background:rgba(255,255,255,.25);border-radius:6px;margin:4px 0 3px;overflow:hidden}
   #carryBar{height:100%;width:0%;background:linear-gradient(90deg,#ffd54f,#ff9800);border-radius:6px;transition:width .15s}
   #carry{font-size:12px;font-weight:800}
   #objective{font-size:12px;font-weight:800;color:#ffe082;margin-top:2px}
-  #topRight{top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;gap:6px;align-items:flex-start}
-  #coins{background:rgba(40,20,5,.62);border-radius:12px;padding:7px 12px;font-size:18px;font-weight:900}
-  .hbtn{background:rgba(40,20,5,.62);border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:7px 11px;font-size:14px;font-weight:900;cursor:pointer}
+  #topRight{top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;max-width:66vw}
+  #coins{background:rgba(40,20,5,.62);border-radius:12px;padding:7px 12px;font-size:17px;font-weight:900}
+  .hbtn{background:rgba(40,20,5,.62);border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:7px 10px;font-size:13px;font-weight:900;cursor:pointer}
   .hbtn:active{transform:scale(.94)}
   .hbtn.active{border-color:#80deea;background:rgba(0,131,143,.78);box-shadow:0 0 12px #80deea}
+  .hbtn.warp{border-color:#ce93d8;background:rgba(106,27,154,.78);box-shadow:0 0 12px rgba(206,147,216,.7)}
   #shopBtn.glow{border-color:#ffd54f;box-shadow:0 0 12px #ffd54f}
-  #subControls{top:calc(56px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  #subControls{top:calc(58px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;flex-direction:column;align-items:flex-end;gap:6px}
   #furnaceArrow{text-align:center;font-size:11px;font-weight:900}
   #furnaceArrow .arr{display:block;font-size:26px;line-height:1}
+  #flyBadge{background:rgba(123,31,162,.82);border:2px solid #e1bee7;border-radius:10px;padding:3px 9px;font-size:11px;font-weight:900;display:none}
   #toolView{right:calc(102px + env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom));width:82px;height:82px;border-radius:22px;background:rgba(30,18,8,.58);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transform-origin:80% 90%;pointer-events:none}
   #toolView img{width:70px;height:70px;display:block}
   #toolView.scooping{animation:scoopAnim .28s ease-in-out infinite}
   @keyframes scoopAnim{0%{transform:rotate(0) translateY(0)}45%{transform:rotate(-24deg) translateY(16px)}100%{transform:rotate(0) translateY(0)}}
   #scoopBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;border:4px solid rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,#ffca28,#f57c00);color:#fff;font-size:19px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5);box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer}
   #scoopBtn:active,#scoopBtn.held{transform:scale(.92)}
-  #jumpBtn{right:calc(120px + env(safe-area-inset-right));bottom:calc(136px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:radial-gradient(circle at 35% 30%,#4fc3f7,#0288d1);color:#fff;font-size:13px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5);box-shadow:0 5px 14px rgba(0,0,0,.3);cursor:pointer}
+  #jumpBtn{right:calc(120px + env(safe-area-inset-right));bottom:calc(136px + env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:radial-gradient(circle at 35% 30%,#4fc3f7,#0288d1);color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5);box-shadow:0 5px 14px rgba(0,0,0,.3);cursor:pointer}
+  #jumpBtn.boost{background:radial-gradient(circle at 35% 30%,#ea80fc,#7b1fa2);box-shadow:0 0 16px #e1bee7}
   #jumpBtn:active,#jumpBtn.held{transform:scale(.92)}
   #toolName{right:calc(14px + env(safe-area-inset-right));bottom:calc(130px + env(safe-area-inset-bottom));background:rgba(40,20,5,.68);border-radius:10px;padding:4px 10px;font-size:12px;font-weight:900;text-align:center;display:flex;align-items:center;gap:6px}
   #toolName img{width:20px;height:20px;display:block;border-radius:4px}
@@ -56,7 +59,7 @@
   .overlay,.overlay *{touch-action:pan-y}
   .overlay button{touch-action:manipulation}
   .overlay.open{display:flex}
-  .panel{position:relative;background:#fff8ec;border-radius:18px;max-width:560px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 18px;color:#4e342e;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .panel{position:relative;background:#fff8ec;border-radius:18px;max-width:600px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 18px;color:#4e342e;box-shadow:0 12px 40px rgba(0,0,0,.4)}
   .panel h2{margin:0 0 4px;font-size:21px}
   .panel .sub{font-size:12px;color:#8d6e63;margin-bottom:10px}
   .shopSectionTitle{font-weight:900;font-size:13px;color:#6d4c41;margin:10px 0 6px}
@@ -71,8 +74,9 @@
   .buyBtn:disabled{background:#d7ccc8;color:#a1887f;cursor:default}
   .buyBtn.owned{background:#66bb6a}
   .buyBtn.equip{background:linear-gradient(180deg,#4fc3f7,#0288d1)}
-  .stageRow{display:flex;gap:8px;margin:8px 0 12px}
-  .stageBtn{flex:1;background:#fff;border:2px solid #ffe0b2;border-radius:12px;padding:10px;font-weight:900;color:#4e342e;cursor:pointer}
+  .stageGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 12px}
+  .stageBtn{background:#fff;border:2px solid #ffe0b2;border-radius:12px;padding:10px;font-weight:900;color:#4e342e;cursor:pointer;text-align:left}
+  .stageBtn small{display:block;font-size:10px;color:#8d6e63;margin-top:2px}
   .stageBtn.active{border-color:#f57c00;background:#fff3e0}
   .closeBtn{width:100%;margin-top:6px;background:#6d4c41;color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:16px;cursor:pointer}
   .primaryBtn{width:100%;margin-top:6px;background:linear-gradient(180deg,#29b6f6,#0288d1);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:16px;cursor:pointer}
@@ -106,12 +110,14 @@
 </div>
 <div class="hud" id="topRight">
   <div id="coins">🪙 0</div>
+  <button class="hbtn warp" id="warpRuinsBtn" style="display:none">🏛️ 遺跡ワープ</button>
   <button class="hbtn" id="radarBtn">🔦 探す</button>
   <button class="hbtn" id="shopBtn">🛒 ショップ</button>
   <button class="hbtn" id="menuBtn">☰</button>
 </div>
 <div class="hud" id="subControls">
   <div id="furnaceArrow"><span class="arr" id="arrowIcon">⬆️</span>窯 <span id="furnaceDist"></span></div>
+  <div id="flyBadge">🕊️ 遺跡飛行中</div>
 </div>
 <div class="hud" id="toolName"><img id="toolNameImg" alt=""><span>手</span></div>
 <div class="hud" id="toolView"><img id="toolViewImg" alt=""></div>
@@ -120,7 +126,7 @@
 <div id="stickBase"><div id="stickKnob"></div></div>
 <div class="hud" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.2.8</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.3.0</div>
 <div id="errBox"></div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
@@ -135,11 +141,11 @@
   <button class="closeX" data-close="menuOverlay">✕ とじる</button>
   <h2>☰ メニュー</h2>
   <div class="sub" id="menuStats"></div>
-  <div style="font-weight:900">🗺️ ステージ</div>
-  <div class="stageRow" id="stageRow"></div>
+  <div style="font-weight:900">🗺️ ワールド一覧（進むごとに広くなるよ）</div>
+  <div class="stageGrid" id="stageRow"></div>
   <div style="font-weight:900">🏺 お宝コレクション <span id="treasureCount"></span></div>
   <div class="treasureGrid" id="treasureGrid"></div>
-  <div class="sub">遊び方: 左下ドラッグで移動、右半分ドラッグで視点、中央の十字を合わせて「掬う」。Shift/F またはジャンプボタンで跳べるよ。</div>
+  <div class="sub">遊び方: 左下ドラッグで移動、右半分ドラッグで視点、中央の十字を合わせて「掬う」。遺跡解放後はワープしてそこから飛べるよ（Shift/F/G またはジャンプ）。</div>
   <button class="closeBtn" data-close="menuOverlay">とじる</button>
   <button class="dangerBtn" id="resetBtn">最初からやり直す（セーブ消去）</button>
 </div></div>
@@ -147,9 +153,9 @@
 <div class="overlay" id="clearOverlay"><div class="panel" id="clearPanel">
   <div class="big">🏛️✨</div>
   <h2 id="clearTitle">全部消えた！</h2>
-  <div class="sub" id="clearSub">底から遺跡の町が現れた…！</div>
+  <div class="sub" id="clearSub">底から遺跡の町が現れた…！ワープして空へ飛べるよ</div>
   <div id="clearStats"></div>
-  <button class="primaryBtn" id="nextStageBtn">次のステージへ</button>
+  <button class="primaryBtn" id="nextStageBtn">次のワールドへ</button>
   <button class="closeBtn" data-close="clearOverlay">この場所で掘り続ける</button>
 </div></div>
 
@@ -200,30 +206,69 @@ const TREASURES = [
 ];
 const STAGES = [
   {
-    id:"desert", name:"黄金の砂漠", icon:"🏜️", unit:"砂", totalGrains:1.6e12,
+    id:"desert", name:"黄金の砂漠", icon:"🏜️", unit:"砂", totalGrains:1.6e12, worldSize:120,
     sky:0x87c5e8, fog:0xc8cfd6, hemiSky:0xdbeeff, hemiGround:0x7d8288,
     ground:[0.48,0.49,0.52], surface:[0.99,0.80,0.36], flash:[1.00,1.00,0.45], particle:0xf7d57c, beacon:0xffea00,
-    threshold:0.25, ruinsHiddenY:-12,
+    threshold:0.25, ruinsHiddenY:-14,
     gen:(x,z)=> 1.6 + Math.sin(x*0.055)*Math.cos(z*0.045)*1.4 + Math.sin(x*0.13+z*0.09)*0.5
   },
   {
-    id:"snow", name:"白銀の雪原", icon:"❄️", unit:"雪", totalGrains:4.8e12,
+    id:"snow", name:"白銀の雪原", icon:"❄️", unit:"雪", totalGrains:4.8e12, worldSize:136,
     sky:0xb8d8ea, fog:0xd7e6ef, hemiSky:0xeaf6ff, hemiGround:0x5f6b78,
     ground:[0.34,0.38,0.44], surface:[0.95,0.98,1.00], flash:[0.35,1.00,1.00], particle:0xffffff, beacon:0x00e5ff,
-    threshold:0.22, ruinsHiddenY:-12,
+    threshold:0.22, ruinsHiddenY:-14,
     gen:(x,z)=> 1.9 + Math.cos(x*0.045)*Math.sin(z*0.05)*1.55 + Math.sin(x*0.11-z*0.08)*0.45
   },
+  {
+    id:"volcano", name:"灼熱の火山", icon:"🌋", unit:"灰", totalGrains:1.4e13, worldSize:152,
+    sky:0x6d4c41, fog:0x5d4037, hemiSky:0xffab91, hemiGround:0x3e2723,
+    ground:[0.22,0.20,0.22], surface:[0.72,0.34,0.22], flash:[1.00,0.55,0.20], particle:0xff7043, beacon:0xff5722,
+    threshold:0.25, ruinsHiddenY:-14,
+    gen:(x,z)=> 2.2 + Math.sin(x*0.04+z*0.03)*1.7 + Math.cos(x*0.09-z*0.11)*0.6
+  },
+  {
+    id:"oasis", name:"翡翠のオアシス", icon:"🌴", unit:"砂", totalGrains:4.2e13, worldSize:168,
+    sky:0x64b5f6, fog:0xb2ebf2, hemiSky:0xe0f7fa, hemiGround:0x4e6e58,
+    ground:[0.35,0.48,0.40], surface:[0.90,0.78,0.46], flash:[0.65,1.00,0.55], particle:0xa5d6a7, beacon:0x69f0ae,
+    threshold:0.25, ruinsHiddenY:-14,
+    gen:(x,z)=> 2.4 + Math.cos(x*0.038)*Math.cos(z*0.038)*1.8 + Math.sin(x*0.1+z*0.07)*0.55
+  },
+  {
+    id:"crystal", name:"紫水晶の谷", icon:"🔮", unit:"粉", totalGrains:1.2e14, worldSize:184,
+    sky:0x5e35b1, fog:0x7e57c2, hemiSky:0xe1bee7, hemiGround:0x311b92,
+    ground:[0.24,0.21,0.36], surface:[0.78,0.62,0.96], flash:[0.92,0.65,1.00], particle:0xea80fc, beacon:0xe040fb,
+    threshold:0.24, ruinsHiddenY:-14,
+    gen:(x,z)=> 2.6 + Math.sin(x*0.035-z*0.04)*1.9 + Math.cos(x*0.08+z*0.09)*0.65
+  },
+  {
+    id:"crimson", name:"紅蓮の荒野", icon:"🟥", unit:"砂", totalGrains:3.6e14, worldSize:200,
+    sky:0xc62828, fog:0xd84315, hemiSky:0xffccbc, hemiGround:0x4a1414,
+    ground:[0.32,0.18,0.18], surface:[0.92,0.46,0.32], flash:[1.00,0.85,0.30], particle:0xff8a65, beacon:0xffab40,
+    threshold:0.25, ruinsHiddenY:-14,
+    gen:(x,z)=> 2.8 + Math.cos(x*0.032+z*0.035)*2.0 + Math.sin(x*0.07-z*0.08)*0.7
+  },
+  {
+    id:"saltlake", name:"蒼穹の塩湖", icon:"🧂", unit:"塩", totalGrains:1.1e15, worldSize:218,
+    sky:0x4fc3f7, fog:0xe1f5fe, hemiSky:0xffffff, hemiGround:0x78909c,
+    ground:[0.46,0.56,0.64], surface:[0.94,0.98,1.00], flash:[0.40,0.95,1.00], particle:0xe0f7fa, beacon:0x18ffff,
+    threshold:0.22, ruinsHiddenY:-14,
+    gen:(x,z)=> 3.0 + Math.sin(x*0.03)*Math.sin(z*0.032)*2.1 + Math.cos(x*0.06+z*0.07)*0.7
+  },
+  {
+    id:"galaxy", name:"銀河の砂海", icon:"🌌", unit:"星", totalGrains:3.5e15, worldSize:236,
+    sky:0x1a237e, fog:0x283593, hemiSky:0x9fa8da, hemiGround:0x0d1333,
+    ground:[0.14,0.16,0.28], surface:[0.65,0.72,1.00], flash:[1.00,0.95,0.55], particle:0xfff59d, beacon:0xffff00,
+    threshold:0.24, ruinsHiddenY:-14,
+    gen:(x,z)=> 3.2 + Math.cos(x*0.028-z*0.03)*2.2 + Math.sin(x*0.06+z*0.06)*0.75
+  },
 ];
-const SAVE_KEY = "sabaku-save-v2";
-const WORLD = 120, GRID = 96, CELL = WORLD / GRID;
-const FURNACE = {x:0, z:50};
-const MOVE_BOUND = WORLD/2 - 0.8;
-const DIG_BOUND  = WORLD/2 + 0.6;
-const MAX_RAY_DIST = 48;
-const PLAYER_RADIUS = 0.85;
+const SAVE_KEY = "sabaku-save-v3";
+const GRID = 96;
 const EYE_HEIGHT = 1.65;
 const GRAVITY = 24;
 const JUMP_SPEED = 9.2;
+const MAX_RAY_DIST = 56;
+const PLAYER_RADIUS = 0.85;
 
 function toolArtSvg(i){
   const t = TOOLS[i] || TOOLS[0];
@@ -249,13 +294,18 @@ function toolArtSvg(i){
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-const fmt = n => n>=1e12?trimNum(n/1e12,n>=1e13?0:2)+"T":n>=1e9?trimNum(n/1e9,n>=1e10?1:2)+"B":
+const fmt = n => n>=1e15?trimNum(n/1e15,2)+"Q":n>=1e12?trimNum(n/1e12,n>=1e13?0:2)+"T":n>=1e9?trimNum(n/1e9,n>=1e10?1:2)+"B":
   n>=1e6?trimNum(n/1e6,n>=1e7?1:2)+"M":n>=1e3?trimNum(n/1e3,n>=1e4?1:2)+"K":Math.floor(n).toString();
 const trimNum = (v,d) => v.toFixed(d).replace(/\.?0+$/,"");
 
 let S;
 let heights = new Float32Array((GRID+1)*(GRID+1));
 const stage = () => STAGES[S.stageIndex] || STAGES[0];
+const worldSize = () => stage().worldSize;
+const cellSize = () => worldSize() / GRID;
+const furnacePos = () => ({x:0, z:worldSize()*0.42});
+const moveBound = () => worldSize()/2 - 0.8;
+const digBound = () => worldSize()/2 + 0.6;
 const totalGrains = () => stage().totalGrains;
 
 function freshState(){
@@ -266,23 +316,24 @@ function freshState(){
   };
 }
 function genHeights(){
-  const st = stage();
+  const st = stage(), W = st.worldSize, C = W / GRID, F = furnacePos();
   for(let j=0;j<=GRID;j++) for(let i=0;i<=GRID;i++){
-    const x=-WORLD/2+i*CELL, z=-WORLD/2+j*CELL;
+    const x=-W/2+i*C, z=-W/2+j*C;
     let h = st.gen(x,z) + Math.cos(z*0.21-x*0.06)*0.24;
-    const dF = Math.hypot(x-FURNACE.x, z-FURNACE.z);
+    const dF = Math.hypot(x-F.x, z-F.z);
     if(dF < 11) h *= Math.max(0.05, (dF-4)/7);
     const dC = Math.hypot(x, z+6);
     if(dC < 16) h += (16-dC)*0.08;
     const edge = Math.max(Math.abs(x), Math.abs(z));
-    if(edge > 56) h += (edge-56)*0.20;
+    if(edge > W*0.46) h += (edge-W*0.46)*0.20;
     heights[j*(GRID+1)+i] = Math.max(0.02, h);
   }
 }
 function heightAt(x,z){
-  const gx=Math.min(GRID-0.001,Math.max(0,(x+WORLD/2)/CELL)), gz=Math.min(GRID-0.001,Math.max(0,(z+WORLD/2)/CELL));
-  const i=Math.floor(gx), j=Math.floor(gz), fx=gx-i, fz=gz-j, W=GRID+1;
-  const a=heights[j*W+i], b=heights[j*W+i+1], c=heights[(j+1)*W+i], d=heights[(j+1)*W+i+1];
+  const W = worldSize(), C = cellSize();
+  const gx=Math.min(GRID-0.001,Math.max(0,(x+W/2)/C)), gz=Math.min(GRID-0.001,Math.max(0,(z+W/2)/C));
+  const i=Math.floor(gx), j=Math.floor(gz), fx=gx-i, fz=gz-j, GW=GRID+1;
+  const a=heights[j*GW+i], b=heights[j*GW+i+1], c=heights[(j+1)*GW+i], d=heights[(j+1)*GW+i+1];
   return a*(1-fx)*(1-fz)+b*fx*(1-fz)+c*(1-fx)*fz+d*fx*fz;
 }
 function encodeHeights(){
@@ -336,21 +387,36 @@ const remaining = () => isTerrainCleared() ? 0 : Math.max(1, Math.round(totalGra
 
 load();
 const canvas = document.getElementById("c");
-let renderer, scene, camera, hemiLight, terrain, terrainPos, ruins, fireLight, handGroup, beaconPoints, treasureSprites=[];
-let radarTimer = 0, flashPhase = 0;
-const player = {x:0, z:40, yaw:0, pitch:-0.12, yOffset:0, velY:0, grounded:true};
+let renderer, scene, camera, hemiLight, terrain, terrainPos, ruins, warpPad, fireLight, handGroup, beaconPoints;
+let decorGroup = null, treasureGroup = null, furnaceGroup = null, treasureSprites = [];
+let radarTimer = 0, flashPhase = 0, ruinsFlightTimer = 0;
+const player = {x:0, z:furnacePos().z-10, yaw:0, pitch:-0.12, yOffset:0, velY:0, grounded:true};
 const raycaster = new THREE.Raycaster();
 const centerNDC = new THREE.Vector2(0, 0);
 let aimTarget = {x:0, z:36, hit:false, snapped:false, canDig:false};
 
-// 当たり判定用（box: {type:'box', x, z, hx, hz}, circle: {type:'circle', x, z, r}）
-const COLLIDERS = [
-  {type:"box", x:FURNACE.x, z:FURNACE.z+1.6, hx:3.3, hz:2.5},
+let COLLIDERS = [];
+const RUIN_BUILDING_OFFSETS = [
+  [-13,4,3.4],[-11,-7,3.4],[12,-8,4.0],[-17,-2,3.6],[17,0,3.8],[0,13,3.5],[-8,12,3.6],[9,12,3.7]
 ];
+
+function rebuildStageColliders(){
+  const F = furnacePos();
+  COLLIDERS = [
+    {type:"box", x:F.x, z:F.z+1.6, hx:3.3, hz:2.5, requiresCleared:false},
+  ];
+  if(S.cleared){
+    COLLIDERS.push({type:"box", x:0, z:-6, hx:6.4, hz:4.8, requiresCleared:true});
+    RUIN_BUILDING_OFFSETS.forEach(([ox,oz,w])=>{
+      COLLIDERS.push({type:"circle", x:ox, z:-6+oz, r:w*0.52, requiresCleared:true});
+    });
+  }
+}
 
 function resolveCollisions(){
   for(let pass=0;pass<2;pass++){
     for(const c of COLLIDERS){
+      if(c.requiresCleared && !S.cleared) continue;
       if(c.type === "box"){
         const minX = c.x - c.hx - PLAYER_RADIUS;
         const maxX = c.x + c.hx + PLAYER_RADIUS;
@@ -443,12 +509,13 @@ function rebuildHandTool(){
 
 function updateBeaconPoints(){
   if(!beaconPoints) return;
+  const W = worldSize(), C = cellSize();
   const coords = [];
   let minDist = Infinity;
   for(let j=0;j<=GRID;j++) for(let i=0;i<=GRID;i++){
     const h = heights[j*(GRID+1)+i];
     if(h >= 0.025){
-      const x = -WORLD/2+i*CELL, z = -WORLD/2+j*CELL;
+      const x = -W/2+i*C, z = -W/2+j*C;
       const d = Math.hypot(x - player.x, z - player.z);
       if(d < minDist) minDist = d;
       if(d > NEAR_FLASH_RADIUS * 0.75) coords.push(x, h + 1.8, z);
@@ -459,106 +526,21 @@ function updateBeaconPoints(){
   return {count: coords.length/3, nearest: Number.isFinite(minDist) ? Math.round(minDist) : null};
 }
 
-function applyStageTheme(){
-  const st = stage();
-  if(!scene) return;
-  scene.background = new THREE.Color(st.sky);
-  scene.fog = new THREE.Fog(st.fog, 65, 175);
-  if(hemiLight){ hemiLight.color.setHex(st.hemiSky); hemiLight.groundColor.setHex(st.hemiGround); }
-  if(ruins) ruins.position.y = S.cleared ? 0 : st.ruinsHiddenY;
-  treasureSprites.forEach((sp,i)=>{
-    const p=TREASURE_POS[i];
-    sp.position.set(p[0], heightAt(p[0],p[1])+0.7, p[1]);
-  });
-  refreshTerrain(true);
-  updateBeaconPoints();
-}
-
-function initThree(){
-  if(typeof THREE === "undefined") throw new Error("THREE is undefined");
-  renderer = new THREE.WebGLRenderer({canvas, antialias:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(72, 1, 0.1, 400);
-  hemiLight = new THREE.HemisphereLight(0xdbeeff, 0x7d8288, 1.0);
-  scene.add(hemiLight);
-  const sun = new THREE.DirectionalLight(0xfff6dc, 1.65);
-  sun.position.set(40,60,25); scene.add(sun);
-
-  handGroup = new THREE.Group();
-  handGroup.position.set(0.36,-0.32,-0.52);
-  camera.add(handGroup);
-  scene.add(camera);
-  rebuildHandTool();
-
-  const geo = new THREE.PlaneGeometry(WORLD, WORLD, GRID, GRID);
+function rebuildTerrainMesh(){
+  if(terrain) scene.remove(terrain);
+  const W = worldSize();
+  const geo = new THREE.PlaneGeometry(W, W, GRID, GRID);
   geo.rotateX(-Math.PI/2);
   terrainPos = geo.attributes.position;
   geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(terrainPos.count*3), 3));
   terrain = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({vertexColors:true}));
   scene.add(terrain);
-
-  beaconPoints = new THREE.Points(
-    new THREE.BufferGeometry(),
-    new THREE.PointsMaterial({color:0xffea00, size:4.0, transparent:true, opacity:0.95, depthWrite:false})
-  );
-  beaconPoints.visible = false;
-  scene.add(beaconPoints);
-
-  buildFurnace(); buildRuins(); buildDecor(); buildTreasures();
-  resolveCollisions();
-  applyStageTheme();
-  resize();
 }
 
-function refreshTerrain(updateNormals){
-  if(updateNormals === undefined) updateNormals = true;
-  const W=GRID+1, col=terrain.geometry.attributes.color, st=stage();
-  const [gR,gG,gB]=st.ground, [sR,sG,sB]=st.surface, [fR,fG,fB]=st.flash;
-  const flashing = radarTimer > 0 && flashPhase > 0;
-  for(let j=0;j<=GRID;j++){
-    const z = -WORLD/2 + j*CELL;
-    for(let i=0;i<=GRID;i++){
-      const idx=j*W+i, h=heights[idx];
-      if(updateNormals) terrainPos.setY(idx, h);
-      const nz = (((i*73+j*149)%19)/19 - 0.5) * 0.06;
-      if(h >= st.threshold){
-        const ridge = Math.min(1, h/3.4);
-        let r = sR - 0.11*ridge + nz, g = sG - 0.14*ridge + nz*0.8, b = sB - 0.08*ridge + nz*0.5;
-        if(flashing){
-          const x = -WORLD/2 + i*CELL;
-          const d = Math.hypot(x - player.x, z - player.z);
-          if(d <= NEAR_FLASH_RADIUS){
-            const mix = (1 - d / NEAR_FLASH_RADIUS) * flashPhase;
-            r = r*(1-mix) + fR*mix; g = g*(1-mix) + fG*mix; b = b*(1-mix) + fB*mix;
-          }
-        }
-        col.setXYZ(idx, r, g, b);
-      }else if(flashing && h >= 0.025){
-        const x = -WORLD/2 + i*CELL;
-        const d = Math.hypot(x - player.x, z - player.z);
-        if(d <= NEAR_FLASH_RADIUS){
-          const mix = (0.35 + 0.65 * (1 - d / NEAR_FLASH_RADIUS)) * flashPhase;
-          col.setXYZ(idx, gR*(1-mix) + fR*mix, gG*(1-mix) + fG*mix, gB*(1-mix) + fB*mix);
-        }else{
-          col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
-        }
-      }else{
-        col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
-      }
-    }
-  }
-  if(updateNormals) terrainPos.needsUpdate=true;
-  col.needsUpdate=true;
-  if(updateNormals) terrain.geometry.computeVertexNormals();
-}
-
-function box(w,h,d,color,x,y,z,parent){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshLambertMaterial({color}));
-  m.position.set(x,y,z); (parent||scene).add(m); return m;
-}
-function buildFurnace(){
-  const g=new THREE.Group(); g.position.set(FURNACE.x,0,FURNACE.z); scene.add(g);
+function rebuildFurnace(){
+  if(furnaceGroup) scene.remove(furnaceGroup);
+  const F = furnacePos();
+  const g = new THREE.Group(); g.position.set(F.x,0,F.z); scene.add(g);
   box(6,3.4,4.4,0xa0522d,0,1.7,1.6,g); box(6.6,0.5,5.0,0x6d3418,0,3.6,1.6,g);
   box(1.2,3.6,1.2,0x6d3418,1.9,5.2,2.6,g); box(2.2,1.9,0.3,0x2a1408,0,1.15,-0.65,g);
   const fire=box(1.8,1.4,0.2,0xff7722,0,1.05,-0.85,g);
@@ -566,40 +548,66 @@ function buildFurnace(){
   fireLight=new THREE.PointLight(0xff8844,1.6,16); fireLight.position.set(0,1.6,-2); g.add(fireLight);
   const ring=new THREE.Mesh(new THREE.RingGeometry(4.6,5.2,40),
     new THREE.MeshBasicMaterial({color:0xffd54f,transparent:true,opacity:0.55,side:THREE.DoubleSide}));
-  ring.rotation.x=-Math.PI/2; ring.position.set(FURNACE.x,0.16,FURNACE.z-3); scene.add(ring);
+  ring.rotation.x=-Math.PI/2; ring.position.set(0,0.16,-3); g.add(ring);
+  furnaceGroup = g;
 }
+
 function buildRuins(){
-  ruins=new THREE.Group(); ruins.position.set(0,-12,-6); scene.add(ruins);
+  ruins=new THREE.Group(); ruins.position.set(0,-14,-6); scene.add(ruins);
   const stone=0xcbb59a, stone2=0xb89a76, roof=0x9a6a4a;
   box(12,1.2,9,stone2,0,0.6,0,ruins);
   for(let i=-2;i<=2;i++){ box(0.9,5.5,0.9,stone,i*2.6,3.9,3.4,ruins); box(0.9,5.5,0.9,stone,i*2.6,3.9,-3.4,ruins); }
   box(13,1.0,9.6,roof,0,7.1,0,ruins); box(9,1.4,6.4,roof,0,8.2,0,ruins);
-  [[-13,4],[13,5],[-11,-7],[12,-8],[-17,-2],[17,0],[0,13],[-8,12],[9,12]].forEach((p,i)=>{
-    const w=3.4+(i%3), h=2.4+(i%4)*0.7;
-    box(w,h,w*0.85,i%2?stone:stone2,p[0],h/2,p[1],ruins);
-    const r=box(w+0.7,0.5,w*0.85+0.7,roof,p[0],h+0.25,p[1],ruins); r.rotation.y=(i%3-1)*0.15;
+  warpPad = new THREE.Mesh(
+    new THREE.RingGeometry(2.1, 3.3, 32),
+    new THREE.MeshBasicMaterial({color:0xea80fc, transparent:true, opacity:0.85, side:THREE.DoubleSide})
+  );
+  warpPad.rotation.x = -Math.PI/2; warpPad.position.set(0, 1.3, 0); ruins.add(warpPad);
+  RUIN_BUILDING_OFFSETS.forEach(([ox,oz,w],i)=>{
+    const h=2.4+(i%4)*0.7;
+    box(w,h,w*0.85,i%2?stone:stone2,ox,h/2,oz,ruins);
+    const r=box(w+0.7,0.5,w*0.85+0.7,roof,ox,h+0.25,oz,ruins); r.rotation.y=(i%3-1)*0.15;
   });
 }
-function buildDecor(){
-  let seed=12345; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648; return seed/2147483648;};
-  for(let i=0;i<36;i++){
-    const x=(rnd()-0.5)*112, z=(rnd()-0.5)*112;
-    if(Math.hypot(x-FURNACE.x,z-FURNACE.z)<10 || Math.hypot(x,z-40)<9) continue;
-    const s=0.5+rnd()*1.1;
+
+function rebuildDecor(){
+  if(decorGroup) scene.remove(decorGroup);
+  decorGroup = new THREE.Group(); scene.add(decorGroup);
+  const W = worldSize(), F = furnacePos();
+  let seed = 12345 + S.stageIndex * 997;
+  const rnd = ()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; };
+  const rockColliders = [];
+  const count = 36 + S.stageIndex * 6;
+  for(let i=0;i<count;i++){
+    const x=(rnd()-0.5)*(W-8), z=(rnd()-0.5)*(W-8);
+    if(Math.hypot(x-F.x,z-F.z)<11 || Math.hypot(x,z+6)<16) continue;
+    const s=0.5+rnd()*1.2;
     const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(s), new THREE.MeshLambertMaterial({color:0x7d7a75}));
-    rock.position.set(x,heightAt(x,z)+s*0.3,z); scene.add(rock);
-    COLLIDERS.push({type:"circle", x, z, r:s*0.95});
+    rock.position.set(x,heightAt(x,z)+s*0.3,z); decorGroup.add(rock);
+    rockColliders.push({type:"circle", x, z, r:s*0.95, requiresCleared:false});
   }
+  rebuildStageColliders();
+  COLLIDERS.push(...rockColliders);
 }
+
 const TREASURE_POS=[[-19,33],[-14,26],[20,16],[-26,8],[6,4],[-8,-4],[26,-10],[-20,-18],[14,-24],[-34,-30],[34,-34],[0,-38],[-40,18],[42,24]];
-function buildTreasures(){
+function rebuildTreasures(){
+  if(treasureGroup) scene.remove(treasureGroup);
+  treasureGroup = new THREE.Group(); scene.add(treasureGroup);
+  treasureSprites = [];
+  const scale = worldSize() / 120;
   TREASURE_POS.forEach((p,i)=>{
+    const tx = p[0]*scale, tz = p[1]*scale;
     const cv=document.createElement("canvas"); cv.width=cv.height=128;
     const ctx=cv.getContext("2d"); ctx.font="96px serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(TREASURES[i][0],64,70);
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));
-    sp.scale.set(1.25,1.25,1); sp.visible=false; scene.add(sp); treasureSprites.push(sp);
+    sp.scale.set(1.25,1.25,1); sp.visible=false;
+    sp.position.set(tx, heightAt(tx,tz)+0.7, tz);
+    sp.userData = {x:tx, z:tz};
+    treasureGroup.add(sp); treasureSprites.push(sp);
   });
 }
+
 let particles=[];
 function spawnSand(x,y,z,n){
   const color = stage().particle;
@@ -661,16 +669,114 @@ function updateHUD(){
   const next=TOOLS[S.tool+1];
   $("shopBtn").classList.toggle("glow", !!(next && S.coins>=next.price) || canAffordAnyUpgrade());
   $("radarBtn").classList.toggle("active", radarTimer > 0);
-  $("objective").textContent = S.cleared ? "🏛️ 遺跡出現！次ステージも遊べるよ" : S.carried>=cap ? "満タン！窯へ運ぼう🔥" : st.icon+" "+st.name+"を消そう！";
+  $("warpRuinsBtn").style.display = S.cleared ? "" : "none";
+  $("flyBadge").style.display = ruinsFlightTimer > 0 ? "" : "none";
+  $("jumpBtn").classList.toggle("boost", ruinsFlightTimer > 0 || (S.cleared && Math.hypot(player.x, player.z+6) < 12));
+  $("jumpBtn").textContent = ruinsFlightTimer > 0 ? "飛行ブースト" : "ジャンプ";
+  $("objective").textContent = S.cleared ? "🏛️ 遺跡解放！ワープして飛べるよ" : S.carried>=cap ? "満タン！窯へ運ぼう🔥" : (S.stageIndex+1)+"/"+STAGES.length+" "+st.icon+" "+st.name+" ("+st.worldSize+"m)";
+}
+
+function applyStageTheme(){
+  const st = stage();
+  if(!scene) return;
+  scene.background = new THREE.Color(st.sky);
+  scene.fog = new THREE.Fog(st.fog, st.worldSize*0.55, st.worldSize*1.55);
+  if(hemiLight){ hemiLight.color.setHex(st.hemiSky); hemiLight.groundColor.setHex(st.hemiGround); }
+  rebuildTerrainMesh();
+  rebuildFurnace();
+  rebuildDecor();
+  rebuildTreasures();
+  if(ruins) ruins.position.y = S.cleared ? 0 : st.ruinsHiddenY;
+  refreshTerrain(true);
+  updateBeaconPoints();
+}
+
+function initThree(){
+  if(typeof THREE === "undefined") throw new Error("THREE is undefined");
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(72, 1, 0.1, 500);
+  hemiLight = new THREE.HemisphereLight(0xdbeeff, 0x7d8288, 1.0);
+  scene.add(hemiLight);
+  const sun = new THREE.DirectionalLight(0xfff6dc, 1.65);
+  sun.position.set(40,60,25); scene.add(sun);
+
+  handGroup = new THREE.Group();
+  handGroup.position.set(0.36,-0.32,-0.52);
+  camera.add(handGroup);
+  scene.add(camera);
+  rebuildHandTool();
+
+  beaconPoints = new THREE.Points(
+    new THREE.BufferGeometry(),
+    new THREE.PointsMaterial({color:0xffea00, size:4.0, transparent:true, opacity:0.95, depthWrite:false})
+  );
+  beaconPoints.visible = false;
+  scene.add(beaconPoints);
+
+  buildRuins();
+  applyStageTheme();
+  resolveCollisions();
+  resize();
+}
+
+function refreshTerrain(updateNormals){
+  if(!terrain) return;
+  if(updateNormals === undefined) updateNormals = true;
+  const W = worldSize(), C = cellSize(), GW=GRID+1, col=terrain.geometry.attributes.color, st=stage();
+  const [gR,gG,gB]=st.ground, [sR,sG,sB]=st.surface, [fR,fG,fB]=st.flash;
+  const flashing = radarTimer > 0 && flashPhase > 0;
+  for(let j=0;j<=GRID;j++){
+    const z = -W/2 + j*C;
+    for(let i=0;i<=GRID;i++){
+      const idx=j*GW+i, h=heights[idx];
+      if(updateNormals) terrainPos.setY(idx, h);
+      const nz = (((i*73+j*149)%19)/19 - 0.5) * 0.06;
+      if(h >= st.threshold){
+        const ridge = Math.min(1, h/3.4);
+        let r = sR - 0.11*ridge + nz, g = sG - 0.14*ridge + nz*0.8, b = sB - 0.08*ridge + nz*0.5;
+        if(flashing){
+          const x = -W/2 + i*C;
+          const d = Math.hypot(x - player.x, z - player.z);
+          if(d <= NEAR_FLASH_RADIUS){
+            const mix = (1 - d / NEAR_FLASH_RADIUS) * flashPhase;
+            r = r*(1-mix) + fR*mix; g = g*(1-mix) + fG*mix; b = b*(1-mix) + fB*mix;
+          }
+        }
+        col.setXYZ(idx, r, g, b);
+      }else if(flashing && h >= 0.025){
+        const x = -W/2 + i*C;
+        const d = Math.hypot(x - player.x, z - player.z);
+        if(d <= NEAR_FLASH_RADIUS){
+          const mix = (0.35 + 0.65 * (1 - d / NEAR_FLASH_RADIUS)) * flashPhase;
+          col.setXYZ(idx, gR*(1-mix) + fR*mix, gG*(1-mix) + fG*mix, gB*(1-mix) + fB*mix);
+        }else{
+          col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
+        }
+      }else{
+        col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
+      }
+    }
+  }
+  if(updateNormals) terrainPos.needsUpdate=true;
+  col.needsUpdate=true;
+  if(updateNormals) terrain.geometry.computeVertexNormals();
+}
+
+function box(w,h,d,color,x,y,z,parent){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshLambertMaterial({color}));
+  m.position.set(x,y,z); (parent||scene).add(m); return m;
 }
 
 function findNearestSand(x, z, maxR){
-  const gi=Math.round((x+WORLD/2)/CELL), gj=Math.round((z+WORLD/2)/CELL), cr=Math.ceil(maxR/CELL);
+  const W = worldSize(), C = cellSize();
+  const gi=Math.round((x+W/2)/C), gj=Math.round((z+W/2)/C), cr=Math.ceil(maxR/C);
   let best=null, bestD=Infinity;
   for(let j=gj-cr;j<=gj+cr;j++) for(let i=gi-cr;i<=gi+cr;i++){
     if(i<0||j<0||i>GRID||j>GRID) continue;
     if(heights[j*(GRID+1)+i] < 0.025) continue;
-    const px=-WORLD/2+i*CELL, pz=-WORLD/2+j*CELL;
+    const px=-W/2+i*C, pz=-W/2+j*C;
     const d=Math.hypot(px-x, pz-z);
     if(d<=maxR && d<bestD){ bestD=d; best={x:px, z:pz}; }
   }
@@ -686,7 +792,7 @@ function updateAimTarget(){
     const hits = raycaster.intersectObject(terrain, false);
     if(hits.length && hits[0].distance <= MAX_RAY_DIST){
       const pt = hits[0].point;
-      if(Math.abs(pt.x) <= DIG_BOUND && Math.abs(pt.z) <= DIG_BOUND){
+      if(Math.abs(pt.x) <= digBound() && Math.abs(pt.z) <= digBound()){
         baseX = pt.x; baseZ = pt.z; hit = true;
       }
     }
@@ -697,7 +803,7 @@ function updateAimTarget(){
     const near = findNearestSand(baseX, baseZ, snapR);
     if(near){ tx = near.x; tz = near.z; snapped = true; }
   }
-  const canDig = S.carried < bagCap() && Math.abs(tx) <= DIG_BOUND && Math.abs(tz) <= DIG_BOUND && heightAt(tx, tz) >= 0.025;
+  const canDig = S.carried < bagCap() && Math.abs(tx) <= digBound() && Math.abs(tz) <= digBound() && heightAt(tx, tz) >= 0.025;
   aimTarget = {x:tx, z:tz, hit, snapped, canDig};
 
   const ch = $("crosshair");
@@ -726,11 +832,12 @@ function scoopOnce(){
   const amount=Math.min(tool().scoop, cap-S.carried);
   if(amount<=0) return false;
   S.carried+=amount; S.removed+=amount;
+  const W = worldSize(), C = cellSize();
   const r=tool().radius, depth=Math.min(1.8, Math.max(0.06, 0.03 + Math.sqrt(amount)*0.00018 + S.tool*0.022));
-  const gi=Math.round((p.x+WORLD/2)/CELL), gj=Math.round((p.z+WORLD/2)/CELL), cr=Math.ceil(r/CELL);
+  const gi=Math.round((p.x+W/2)/C), gj=Math.round((p.z+W/2)/C), cr=Math.ceil(r/C);
   for(let j=gj-cr;j<=gj+cr;j++) for(let i=gi-cr;i<=gi+cr;i++){
     if(i<0||j<0||i>GRID||j>GRID) continue;
-    const d=Math.hypot(-WORLD/2+i*CELL-p.x, -WORLD/2+j*CELL-p.z);
+    const d=Math.hypot(-W/2+i*C-p.x, -W/2+j*C-p.z);
     if(d<=r){ const idx=j*(GRID+1)+i; heights[idx]=Math.max(0.0, heights[idx]-depth*Math.cos(d/r*Math.PI/2)); }
   }
   refreshTerrain(true);
@@ -743,9 +850,9 @@ function scoopOnce(){
   return true;
 }
 function checkTreasures(p){
-  TREASURE_POS.forEach((pos,i)=>{
+  treasureSprites.forEach((sp,i)=>{
     if(S.treasures.includes(i)) return;
-    if(Math.hypot(pos[0]-p.x,pos[1]-p.z) < tool().radius+2.2){
+    if(Math.hypot(sp.userData.x-p.x,sp.userData.z-p.z) < tool().radius+2.6){
       S.treasures.push(i);
       const bonus=Math.max(60, Math.round(tool().scoop*8*sellRate()));
       S.coins+=bonus;
@@ -761,15 +868,27 @@ function sellAtFurnace(){
   floater("🪟 ガラス"+fmt(panes)+"枚 +"+fmt(gain)+"🪙",50,42);
   updateHUD(); save();
 }
+function warpToRuins(){
+  if(!S.cleared){ toast("先にこのワールドを全部消して遺跡を出そう！"); return; }
+  player.x = 0; player.z = -6;
+  player.yOffset = 7.5;
+  player.velY = 2.0;
+  player.grounded = false;
+  ruinsFlightTimer = 14.0;
+  toast("🏛️ 遺跡にワープ！ジャンプで空へ飛べるよ🕊️", 2800);
+  updateHUD();
+}
 function onClear(){
   S.cleared=true; radarTimer=0; flashPhase=0; if(beaconPoints) beaconPoints.visible=false; refreshTerrain(false);
+  rebuildStageColliders();
   const nextIdx=S.stageIndex+1;
   if(nextIdx<STAGES.length && !S.unlockedStages.includes(nextIdx)) S.unlockedStages.push(nextIdx);
   const min=Math.floor(S.playSec/60), sec=Math.floor(S.playSec%60);
   $("clearTitle").textContent = stage().icon+" "+stage().name+"、全部消えた！";
-  $("clearStats").innerHTML = "往復: "+S.trips+"回<br>ガラス: "+fmt(S.panes)+"枚<br>お宝: "+S.treasures.length+" / 14<br>時間: "+min+"分"+sec+"秒";
-  $("nextStageBtn").textContent = nextIdx<STAGES.length ? "❄️ 次は「"+STAGES[nextIdx].name+"」へ！" : "🏜️ 砂漠へ戻る";
+  $("clearStats").innerHTML = "広さ: "+stage().worldSize+"m × "+stage().worldSize+"m<br>往復: "+S.trips+"回<br>ガラス: "+fmt(S.panes)+"枚<br>お宝: "+S.treasures.length+" / 14<br>時間: "+min+"分"+sec+"秒";
+  $("nextStageBtn").textContent = nextIdx<STAGES.length ? "次へ「"+STAGES[nextIdx].name+"」("+STAGES[nextIdx].worldSize+"m)" : "🏜️ 最初のワールドへ戻る";
   $("clearOverlay").classList.add("open");
+  updateHUD();
   save();
 }
 function switchStage(idx){
@@ -779,12 +898,15 @@ function switchStage(idx){
   S.carried = 0;
   decodeHeights(S.stageHeights[stage().id]);
   S.cleared = isTerrainCleared();
-  player.x = 0; player.z = 40; player.yOffset = 0; player.velY = 0; player.grounded = true;
-  resolveCollisions();
+  const F = furnacePos();
+  player.x = 0; player.z = F.z - 10; player.yOffset = 0; player.velY = 0; player.grounded = true;
+  ruinsFlightTimer = 0;
   applyStageTheme();
+  resolveCollisions();
   updateHUD(); save();
-  toast(stage().icon+" "+stage().name+" に移動！",2400);
+  toast(stage().icon+" "+stage().name+"（"+stage().worldSize+"m）に移動！",2400);
 }
+$("warpRuinsBtn").onclick = warpToRuins;
 $("nextStageBtn").onclick=()=>{
   $("clearOverlay").classList.remove("open");
   switchStage((S.stageIndex+1) % STAGES.length);
@@ -878,7 +1000,7 @@ function renderMenu(){
     const unlocked=S.unlockedStages.includes(i);
     const b=document.createElement("button");
     b.className="stageBtn"+(i===S.stageIndex?" active":"");
-    b.textContent=(unlocked?st.icon+" "+st.name:"🔒 "+st.name);
+    b.innerHTML=(unlocked?st.icon+" "+st.name:"🔒 "+st.name)+"<small>広さ "+st.worldSize+"m ／ "+st.unit+"</small>";
     b.disabled=!unlocked;
     b.onclick=()=>{ $("menuOverlay").classList.remove("open"); switchStage(i); };
     sr.appendChild(b);
@@ -927,9 +1049,13 @@ const jumpBtn=$("jumpBtn");
 let scoopTimer=0, saveTimer=0, lastT=performance.now(), sellCooldown=0, mouseLook=null;
 function tryJump(){
   if(document.querySelector(".overlay.open")) return;
+  const nearRuins = S.cleared && Math.hypot(player.x, player.z+6) < 12;
   if(player.grounded){
-    player.velY = JUMP_SPEED;
+    player.velY = (nearRuins || ruinsFlightTimer > 0) ? JUMP_SPEED * 1.45 : JUMP_SPEED;
     player.grounded = false;
+    if(nearRuins){ ruinsFlightTimer = Math.max(ruinsFlightTimer, 12.0); toast("🕊️ 遺跡から大ジャンプ飛行！"); }
+  }else if(ruinsFlightTimer > 0){
+    player.velY = Math.max(player.velY, JUMP_SPEED * 1.05);
   }
 }
 function scoopDown(e){ e.preventDefault(); input.scooping=true; scoopBtn.classList.add("held"); $("toolView").classList.add("scooping"); scoopOnce(); scoopTimer=0; }
@@ -949,7 +1075,7 @@ window.addEventListener("keydown",e=>{
   const k = e.key.toLowerCase();
   keys[k]=true;
   if((e.key===" "||k==="e")&&!input.scooping) scoopDown(e);
-  if(k==="shift"||k==="f") tryJump();
+  if(k==="shift"||k==="f"||k==="g") tryJump();
 });
 window.addEventListener("keyup",e=>{
   const k = e.key.toLowerCase();
@@ -967,16 +1093,24 @@ function loop(now){
     if(keys["w"]||keys["arrowup"]) my-=1; if(keys["s"]||keys["arrowdown"]) my+=1;
     if(keys["a"]||keys["arrowleft"]) mx-=1; if(keys["d"]||keys["arrowright"]) mx+=1;
     const len=Math.hypot(mx,my);
+    const bound = moveBound();
     if(len>0.08){
-      const sp=moveSpeed()*Math.min(1,len)*dt, sin=Math.sin(player.yaw), cos=Math.cos(player.yaw);
-      player.x=Math.max(-MOVE_BOUND,Math.min(MOVE_BOUND,player.x+(-sin*(-my)+cos*mx)/len*sp));
-      player.z=Math.max(-MOVE_BOUND,Math.min(MOVE_BOUND,player.z+(-cos*(-my)-sin*mx)/len*sp));
-      resolveCollisions();
+      const glideMult = ruinsFlightTimer > 0 && !player.grounded ? 1.55 : 1.0;
+      const sp=moveSpeed()*glideMult*Math.min(1,len)*dt, sin=Math.sin(player.yaw), cos=Math.cos(player.yaw);
+      player.x=Math.max(-bound,Math.min(bound,player.x+(-sin*(-my)+cos*mx)/len*sp));
+      player.z=Math.max(-bound,Math.min(bound,player.z+(-cos*(-my)-sin*mx)/len*sp));
+      if(player.yOffset < 5.0) resolveCollisions();
+    }
+
+    if(ruinsFlightTimer > 0){
+      ruinsFlightTimer = Math.max(0, ruinsFlightTimer - dt);
+      if(ruinsFlightTimer === 0) updateHUD();
     }
 
     if(!player.grounded || player.velY > 0){
       player.yOffset += player.velY * dt;
-      player.velY -= GRAVITY * dt;
+      const g = ruinsFlightTimer > 0 && player.velY < 0 ? GRAVITY * 0.35 : GRAVITY;
+      player.velY -= g * dt;
       if(player.yOffset <= 0){
         player.yOffset = 0;
         player.velY = 0;
@@ -986,12 +1120,18 @@ function loop(now){
 
     if(input.scooping){ scoopTimer+=dt; const interval=S.tool>=5?0.09:0.16; while(scoopTimer>=interval){ scoopTimer-=interval; if(!scoopOnce()) break; } }
     sellCooldown-=dt;
-    const dF=Math.hypot(player.x-FURNACE.x, player.z-(FURNACE.z-3));
-    if(dF<5.4 && S.carried>0 && sellCooldown<=0){ sellAtFurnace(); sellCooldown=0.8; }
-    $("arrowIcon").style.transform="rotate("+(-(Math.atan2(-(FURNACE.x-player.x),-(FURNACE.z-3-player.z))-player.yaw)*180/Math.PI)+"deg)";
+    const F = furnacePos();
+    const dF=Math.hypot(player.x-F.x, player.z-(F.z-3));
+    if(dF<5.4 && player.yOffset < 3.5 && S.carried>0 && sellCooldown<=0){ sellAtFurnace(); sellCooldown=0.8; }
+    $("arrowIcon").style.transform="rotate("+(-(Math.atan2(-(F.x-player.x),-(F.z-3-player.z))-player.yaw)*180/Math.PI)+"deg)";
     $("furnaceDist").textContent=Math.round(dF)+"m";
-    treasureSprites.forEach((sp,i)=>{ const p=TREASURE_POS[i]; const near=Math.hypot(p[0]-player.x,p[1]-player.z)<13; sp.visible=near&&!S.treasures.includes(i); if(sp.visible) sp.position.y=heightAt(p[0],p[1])+0.8+Math.sin(now/350+i)*0.18; });
+    treasureSprites.forEach((sp,i)=>{
+      const near=Math.hypot(sp.userData.x-player.x,sp.userData.z-player.z)<14;
+      sp.visible=near&&!S.treasures.includes(i);
+      if(sp.visible) sp.position.y=heightAt(sp.userData.x,sp.userData.z)+0.8+Math.sin(now/350+i)*0.18;
+    });
     ruins.position.y += ((S.cleared?0:stage().ruinsHiddenY) - ruins.position.y)*Math.min(1,dt*2.2);
+    if(warpPad){ warpPad.rotation.z = now * 0.002; warpPad.visible = S.cleared; }
     if(fireLight) fireLight.intensity=1.4+Math.sin(now/90)*0.35+Math.random()*0.15;
     if(radarTimer > 0 && beaconPoints){
       radarTimer = Math.max(0, radarTimer - dt);
@@ -1024,7 +1164,7 @@ function boot(){
   try{
     initThree();
     updateHUD();
-    toast(stage().icon+" "+stage().name+" を消そう！",2800);
+    toast(stage().icon+" "+stage().name+"（"+stage().worldSize+"m）を消そう！",2800);
     requestAnimationFrame(loop);
   }catch(err){
     showErr("起動エラー: " + (err && err.message ? err.message : err));
