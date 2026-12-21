@@ -7,63 +7,64 @@
 <title>砂漠を消すゲーム</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-touch-callout:none}
-  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#87ceeb;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;touch-action:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1b263b;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",sans-serif;touch-action:none}
   #c{position:fixed;inset:0;width:100%;height:100%;display:block}
-  .hud{position:fixed;z-index:10;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-  #crosshair{position:fixed;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%);z-index:12;pointer-events:none;opacity:.88;transition:transform .12s ease}
-  #crosshair::before,#crosshair::after{content:"";position:absolute;background:rgba(255,255,255,.95);box-shadow:0 0 4px rgba(0,0,0,.65);border-radius:2px}
-  #crosshair::before{left:50%;top:2px;width:3px;height:28px;transform:translateX(-50%)}
-  #crosshair::after{top:50%;left:2px;height:3px;width:28px;transform:translateY(-50%)}
-  #crosshair .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#ffd54f;transform:translate(-50%,-50%);box-shadow:0 0 5px rgba(0,0,0,.7)}
+  .hud{position:fixed;z-index:10;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .glass{background:rgba(20,24,34,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  #crosshair{position:fixed;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);z-index:12;pointer-events:none;opacity:.88;transition:transform .12s ease}
+  #crosshair::before,#crosshair::after{content:"";position:absolute;background:rgba(255,255,255,.92);box-shadow:0 0 6px rgba(0,0,0,.65);border-radius:2px}
+  #crosshair::before{left:50%;top:2px;width:2px;height:26px;transform:translateX(-50%)}
+  #crosshair::after{top:50%;left:2px;height:2px;width:26px;transform:translateY(-50%)}
+  #crosshair .dot{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#ffd54f;transform:translate(-50%,-50%);box-shadow:0 0 6px rgba(0,0,0,.75)}
   #crosshair.ready::before,#crosshair.ready::after{background:#fff59d}
-  #crosshair.ready .dot{background:#66bb6a}
-  #crosshair.snap .dot{background:#4fc3f7}
-  #crosshair.hit{transform:translate(-50%,-50%) scale(1.22)}
-  #topLeft{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));background:rgba(40,20,5,.62);border-radius:12px;padding:6px 10px;min-width:175px}
-  #grains{font-size:18px;font-weight:900;line-height:1.1}
-  #grains small{font-size:11px;font-weight:700;opacity:.9}
-  #carryBarWrap{height:9px;background:rgba(255,255,255,.25);border-radius:6px;margin:4px 0 3px;overflow:hidden}
-  #carryBar{height:100%;width:0%;background:linear-gradient(90deg,#ffd54f,#ff9800);border-radius:6px;transition:width .15s}
-  #carry{font-size:12px;font-weight:800}
-  #objective{font-size:12px;font-weight:800;color:#ffe082;margin-top:2px}
-  #topRight{top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;max-width:66vw}
-  #coins{background:rgba(40,20,5,.62);border-radius:12px;padding:7px 12px;font-size:17px;font-weight:900}
-  .hbtn{background:rgba(40,20,5,.62);border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:7px 10px;font-size:13px;font-weight:900;cursor:pointer}
+  #crosshair.ready .dot{background:#69f0ae;box-shadow:0 0 10px #69f0ae}
+  #crosshair.snap .dot{background:#40c4ff;box-shadow:0 0 10px #40c4ff}
+  #crosshair.hit{transform:translate(-50%,-50%) scale(1.24)}
+  #topLeft{top:calc(10px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));border-radius:16px;padding:10px 14px;min-width:196px}
+  #grains{font-size:19px;font-weight:900;line-height:1.15;letter-spacing:.3px}
+  #grains small{font-size:11px;font-weight:700;opacity:.88}
+  #carryBarWrap{height:8px;background:rgba(255,255,255,.18);border-radius:99px;margin:6px 0 5px;overflow:hidden}
+  #carryBar{height:100%;width:0%;background:linear-gradient(90deg,#ffe082,#ff9800,#ff5722);border-radius:99px;transition:width .15s;box-shadow:0 0 10px rgba(255,152,0,.55)}
+  #carry{font-size:12px;font-weight:800;opacity:.95}
+  #objective{font-size:11.5px;font-weight:800;color:#ffe082;margin-top:3px}
+  #topRight{top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:66vw}
+  #coins{border-radius:14px;padding:8px 14px;font-size:16px;font-weight:900;letter-spacing:.2px}
+  .hbtn{color:#fff;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:900;cursor:pointer;transition:transform .12s, background .15s, box-shadow .15s}
   .hbtn:active{transform:scale(.94)}
-  .hbtn.active{border-color:#80deea;background:rgba(0,131,143,.78);box-shadow:0 0 12px #80deea}
-  .hbtn.warp{border-color:#ce93d8;background:rgba(106,27,154,.78);box-shadow:0 0 12px rgba(206,147,216,.7)}
-  #shopBtn.glow{border-color:#ffd54f;box-shadow:0 0 12px #ffd54f}
-  #subControls{top:calc(58px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-  #furnaceArrow{text-align:center;font-size:11px;font-weight:900}
-  #furnaceArrow .arr{display:block;font-size:26px;line-height:1}
-  #flyBadge{background:rgba(123,31,162,.82);border:2px solid #e1bee7;border-radius:10px;padding:3px 9px;font-size:11px;font-weight:900;display:none}
-  #toolView{right:calc(102px + env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom));width:82px;height:82px;border-radius:22px;background:rgba(30,18,8,.58);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transform-origin:80% 90%;pointer-events:none}
-  #toolView img{width:70px;height:70px;display:block}
-  #toolView.scooping{animation:scoopAnim .28s ease-in-out infinite}
-  @keyframes scoopAnim{0%{transform:rotate(0) translateY(0)}45%{transform:rotate(-24deg) translateY(16px)}100%{transform:rotate(0) translateY(0)}}
-  #scoopBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;border:4px solid rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,#ffca28,#f57c00);color:#fff;font-size:19px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5);box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer}
+  .hbtn.active{border-color:#80deea;background:rgba(0,151,167,.72);box-shadow:0 0 14px rgba(128,222,234,.75)}
+  .hbtn.warp{border-color:#e1bee7;background:rgba(123,31,162,.74);box-shadow:0 0 14px rgba(225,190,231,.7)}
+  #shopBtn.glow{border-color:#ffd54f;box-shadow:0 0 16px rgba(255,213,79,.85)}
+  #subControls{top:calc(62px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  #furnaceArrow{text-align:center;font-size:11px;font-weight:900;padding:6px 10px;border-radius:12px}
+  #furnaceArrow .arr{display:block;font-size:22px;line-height:1.1}
+  #flyBadge{background:rgba(123,31,162,.82);border:1px solid #f3e5f5;border-radius:10px;padding:4px 10px;font-size:11px;font-weight:900;display:none}
+  #toolView{right:calc(108px + env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom));width:80px;height:80px;border-radius:22px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transform-origin:80% 90%;pointer-events:none}
+  #toolView img{width:64px;height:64px;display:block}
+  #toolView.scooping{animation:scoopAnim .26s ease-in-out infinite}
+  @keyframes scoopAnim{0%{transform:rotate(0) translateY(0)}45%{transform:rotate(-24deg) translateY(15px)}100%{transform:rotate(0) translateY(0)}}
+  #scoopBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;border:3px solid rgba(255,255,255,.82);background:radial-gradient(circle at 32% 28%,#ffe082,#f57c00 68%,#e65100);color:#fff;font-size:19px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.45);box-shadow:0 8px 22px rgba(0,0,0,.42), inset 0 2px 6px rgba(255,255,255,.45);cursor:pointer;transition:transform .08s}
   #scoopBtn:active,#scoopBtn.held{transform:scale(.92)}
-  #jumpBtn{right:calc(120px + env(safe-area-inset-right));bottom:calc(136px + env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:radial-gradient(circle at 35% 30%,#4fc3f7,#0288d1);color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5);box-shadow:0 5px 14px rgba(0,0,0,.3);cursor:pointer}
-  #jumpBtn.boost{background:radial-gradient(circle at 35% 30%,#ea80fc,#7b1fa2);box-shadow:0 0 16px #e1bee7}
+  #jumpBtn{right:calc(120px + env(safe-area-inset-right));bottom:calc(132px + env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%;border:2.5px solid rgba(255,255,255,.82);background:radial-gradient(circle at 32% 28%,#81d4fa,#0288d1 70%,#01579b);color:#fff;font-size:11.5px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.45);box-shadow:0 6px 18px rgba(0,0,0,.38), inset 0 2px 5px rgba(255,255,255,.4);cursor:pointer;transition:transform .08s}
+  #jumpBtn.boost{background:radial-gradient(circle at 32% 28%,#f3e5f5,#8e24aa 68%,#4a148c);box-shadow:0 0 18px rgba(225,190,231,.9)}
   #jumpBtn:active,#jumpBtn.held{transform:scale(.92)}
-  #toolName{right:calc(14px + env(safe-area-inset-right));bottom:calc(130px + env(safe-area-inset-bottom));background:rgba(40,20,5,.68);border-radius:10px;padding:4px 10px;font-size:12px;font-weight:900;text-align:center;display:flex;align-items:center;gap:6px}
+  #toolName{right:calc(16px + env(safe-area-inset-right));bottom:calc(124px + env(safe-area-inset-bottom));border-radius:12px;padding:5px 10px;font-size:12px;font-weight:900;text-align:center;display:flex;align-items:center;gap:6px}
   #toolName img{width:20px;height:20px;display:block;border-radius:4px}
-  #stickBase{width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);display:none;pointer-events:none;z-index:11;position:fixed}
-  #stickKnob{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.75);position:absolute;left:31px;top:31px}
-  #toast{top:16%;left:50%;transform:translateX(-50%);background:rgba(40,20,5,.8);border-radius:14px;padding:9px 18px;font-size:17px;font-weight:900;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:88vw}
+  #stickBase{width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(15,20,30,.28);backdrop-filter:blur(4px);display:none;pointer-events:none;z-index:11;position:fixed}
+  #stickKnob{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.7));position:absolute;left:33px;top:33px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+  #toast{top:16%;left:50%;transform:translateX(-50%);border-radius:14px;padding:10px 20px;font-size:16px;font-weight:900;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:88vw}
   #floaters{inset:0;pointer-events:none;overflow:hidden}
-  .floater{position:absolute;font-weight:900;font-size:19px;color:#ffe082;animation:floatUp 1.15s ease-out forwards;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .floater{position:absolute;font-weight:900;font-size:19px;color:#ffe082;animation:floatUp 1.15s ease-out forwards;text-shadow:0 2px 6px rgba(0,0,0,.7)}
   @keyframes floatUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-74px)}}
-  #version{left:calc(8px + env(safe-area-inset-left));bottom:calc(5px + env(safe-area-inset-bottom));font-size:10px;font-weight:700;opacity:.8}
-  .overlay{position:fixed;inset:0;z-index:30;background:rgba(20,10,0,.55);display:none;align-items:center;justify-content:center;padding:14px;touch-action:manipulation}
+  #version{left:calc(10px + env(safe-area-inset-left));bottom:calc(6px + env(safe-area-inset-bottom));font-size:10px;font-weight:700;opacity:.72}
+  .overlay{position:fixed;inset:0;z-index:30;background:rgba(10,14,22,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px;touch-action:manipulation}
   .overlay,.overlay *{touch-action:pan-y}
   .overlay button{touch-action:manipulation}
   .overlay.open{display:flex}
-  .panel{position:relative;background:#fff8ec;border-radius:18px;max-width:600px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 18px;color:#4e342e;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .panel{position:relative;background:#fffaf2;border-radius:20px;max-width:600px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:18px 20px;color:#3e2723;box-shadow:0 20px 50px rgba(0,0,0,.45)}
   .panel h2{margin:0 0 4px;font-size:21px}
   .panel .sub{font-size:12px;color:#8d6e63;margin-bottom:10px}
-  .shopSectionTitle{font-weight:900;font-size:13px;color:#6d4c41;margin:10px 0 6px}
-  .shopItem{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ffe0b2;border-radius:14px;padding:8px 12px;margin-bottom:8px}
+  .shopSectionTitle{font-weight:900;font-size:13px;color:#5d4037;margin:12px 0 6px}
+  .shopItem{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ffe0b2;border-radius:14px;padding:9px 12px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
   .shopItem.upg{border-color:#ffcc80;background:#fffdf8}
   .shopItem .ic{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fff6e5;border:1px solid #ffe0b2;flex-shrink:0}
   .shopItem .ic img{width:46px;height:46px;display:block}
@@ -72,16 +73,15 @@
   .shopItem .ds{font-size:11.5px;color:#8d6e63}
   .buyBtn{background:linear-gradient(180deg,#ffb300,#f57c00);color:#fff;border:none;border-radius:11px;padding:9px 12px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
   .buyBtn:disabled{background:#d7ccc8;color:#a1887f;cursor:default}
-  .buyBtn.owned{background:#66bb6a}
-  .buyBtn.equip{background:linear-gradient(180deg,#4fc3f7,#0288d1)}
+  .buyBtn.owned{background:#43a047}
+  .buyBtn.equip{background:linear-gradient(180deg,#29b6f6,#0288d1)}
   .stageGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 12px}
   .stageBtn{background:#fff;border:2px solid #ffe0b2;border-radius:12px;padding:10px;font-weight:900;color:#4e342e;cursor:pointer;text-align:left}
   .stageBtn small{display:block;font-size:10px;color:#8d6e63;margin-top:2px}
   .stageBtn.active{border-color:#f57c00;background:#fff3e0}
-  .closeBtn{width:100%;margin-top:6px;background:#6d4c41;color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:16px;cursor:pointer}
+  .closeBtn{width:100%;margin-top:6px;background:#5d4037;color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:16px;cursor:pointer}
   .primaryBtn{width:100%;margin-top:6px;background:linear-gradient(180deg,#29b6f6,#0288d1);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:16px;cursor:pointer}
-  .closeX{position:sticky;top:0;float:right;z-index:5;background:#6d4c41;color:#fff;border:none;border-radius:12px;padding:10px 16px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);margin:-4px -6px 6px 10px}
-  .closeX:active{transform:scale(.94)}
+  .closeX{position:sticky;top:0;float:right;z-index:5;background:#5d4037;color:#fff;border:none;border-radius:12px;padding:9px 15px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);margin:-4px -6px 6px 10px}
   .treasureGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:10px 0}
   .treasureCell{background:#fff;border:2px solid #ffe0b2;border-radius:12px;text-align:center;padding:7px 2px;font-size:23px}
   .treasureCell .tn{display:block;font-size:9px;font-weight:800;color:#8d6e63;margin-top:2px}
@@ -89,8 +89,6 @@
   #rotate{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#ffe0b2,#ffcc80);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#5d4037;text-align:center;padding:24px}
   #rotate .big{font-size:64px;animation:rot 1.6s ease-in-out infinite}
   @keyframes rot{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
-  #rotate h1{margin:0;font-size:26px}
-  #rotate p{margin:0;font-weight:800}
   @media (orientation:portrait){#rotate{display:flex}}
   #clearPanel{text-align:center}
   #clearPanel .big{font-size:56px}
@@ -102,31 +100,31 @@
 <body>
 <canvas id="c"></canvas>
 <div id="crosshair"><span class="dot"></span></div>
-<div class="hud" id="topLeft">
+<div class="hud glass" id="topLeft">
   <div id="grains">1.6T <small>粒 のこり</small></div>
   <div id="carryBarWrap"><div id="carryBar"></div></div>
   <div id="carry">🖐️ 0 / 10 粒</div>
   <div id="objective">砂を掬おう！</div>
 </div>
 <div class="hud" id="topRight">
-  <div id="coins">🪙 0</div>
-  <button class="hbtn warp" id="warpRuinsBtn" style="display:none">🏛️ 遺跡ワープ</button>
-  <button class="hbtn" id="radarBtn">🔦 探す</button>
-  <button class="hbtn" id="shopBtn">🛒 ショップ</button>
-  <button class="hbtn" id="menuBtn">☰</button>
+  <div class="glass" id="coins">🪙 0</div>
+  <button class="hbtn glass warp" id="warpRuinsBtn" style="display:none">🏛️ 遺跡ワープ</button>
+  <button class="hbtn glass" id="radarBtn">🔦 探す</button>
+  <button class="hbtn glass" id="shopBtn">🛒 ショップ</button>
+  <button class="hbtn glass" id="menuBtn">☰</button>
 </div>
 <div class="hud" id="subControls">
-  <div id="furnaceArrow"><span class="arr" id="arrowIcon">⬆️</span>窯 <span id="furnaceDist"></span></div>
+  <div class="glass" id="furnaceArrow"><span class="arr" id="arrowIcon">⬆️</span>窯 <span id="furnaceDist"></span></div>
   <div id="flyBadge">🕊️ 遺跡飛行中</div>
 </div>
-<div class="hud" id="toolName"><img id="toolNameImg" alt=""><span>手</span></div>
-<div class="hud" id="toolView"><img id="toolViewImg" alt=""></div>
+<div class="hud glass" id="toolName"><img id="toolNameImg" alt=""><span>手</span></div>
+<div class="hud glass" id="toolView"><img id="toolViewImg" alt=""></div>
 <button class="hud" id="jumpBtn">ジャンプ</button>
 <button class="hud" id="scoopBtn">掬う</button>
 <div id="stickBase"><div id="stickKnob"></div></div>
-<div class="hud" id="toast"></div>
+<div class="hud glass" id="toast"></div>
 <div class="hud" id="floaters"></div>
-<div class="hud" id="version">砂漠を消すゲーム v1.3.0</div>
+<div class="hud" id="version">砂漠を消すゲーム v1.4.0</div>
 <div id="errBox"></div>
 
 <div class="overlay" id="shopOverlay"><div class="panel">
@@ -207,48 +205,55 @@ const TREASURES = [
 const STAGES = [
   {
     id:"desert", name:"黄金の砂漠", icon:"🏜️", unit:"砂", totalGrains:1.6e12, worldSize:120,
-    sky:0x87c5e8, fog:0xc8cfd6, hemiSky:0xdbeeff, hemiGround:0x7d8288,
-    ground:[0.48,0.49,0.52], surface:[0.99,0.80,0.36], flash:[1.00,1.00,0.45], particle:0xf7d57c, beacon:0xffea00,
+    skyTop:"#2b7de9", skyHorizon:"#f6e2b3", sunColor:0xfff2c2, cloudColor:0xffffff,
+    sky:0x87c5e8, fog:0xe7d6b5, hemiSky:0xfff4dd, hemiGround:0x8c6d46,
+    ground:[0.44,0.42,0.40], surface:[0.96,0.78,0.40], flash:[1.00,1.00,0.45], particle:0xf7d57c, beacon:0xffea00,
     threshold:0.25, ruinsHiddenY:-14,
     gen:(x,z)=> 1.6 + Math.sin(x*0.055)*Math.cos(z*0.045)*1.4 + Math.sin(x*0.13+z*0.09)*0.5
   },
   {
     id:"snow", name:"白銀の雪原", icon:"❄️", unit:"雪", totalGrains:4.8e12, worldSize:136,
+    skyTop:"#3d6ea8", skyHorizon:"#dceeff", sunColor:0xf4fbff, cloudColor:0xf7fbff,
     sky:0xb8d8ea, fog:0xd7e6ef, hemiSky:0xeaf6ff, hemiGround:0x5f6b78,
-    ground:[0.34,0.38,0.44], surface:[0.95,0.98,1.00], flash:[0.35,1.00,1.00], particle:0xffffff, beacon:0x00e5ff,
+    ground:[0.34,0.38,0.44], surface:[0.94,0.97,1.00], flash:[0.35,1.00,1.00], particle:0xffffff, beacon:0x00e5ff,
     threshold:0.22, ruinsHiddenY:-14,
     gen:(x,z)=> 1.9 + Math.cos(x*0.045)*Math.sin(z*0.05)*1.55 + Math.sin(x*0.11-z*0.08)*0.45
   },
   {
     id:"volcano", name:"灼熱の火山", icon:"🌋", unit:"灰", totalGrains:1.4e13, worldSize:152,
-    sky:0x6d4c41, fog:0x5d4037, hemiSky:0xffab91, hemiGround:0x3e2723,
-    ground:[0.22,0.20,0.22], surface:[0.72,0.34,0.22], flash:[1.00,0.55,0.20], particle:0xff7043, beacon:0xff5722,
+    skyTop:"#2f1814", skyHorizon:"#c85a32", sunColor:0xffb74d, cloudColor:0x6d4c41,
+    sky:0x6d4c41, fog:0x6a3c2e, hemiSky:0xffab91, hemiGround:0x3e2723,
+    ground:[0.22,0.20,0.22], surface:[0.68,0.33,0.22], flash:[1.00,0.55,0.20], particle:0xff7043, beacon:0xff5722,
     threshold:0.25, ruinsHiddenY:-14,
     gen:(x,z)=> 2.2 + Math.sin(x*0.04+z*0.03)*1.7 + Math.cos(x*0.09-z*0.11)*0.6
   },
   {
     id:"oasis", name:"翡翠のオアシス", icon:"🌴", unit:"砂", totalGrains:4.2e13, worldSize:168,
+    skyTop:"#0288d1", skyHorizon:"#c8f7f5", sunColor:0xfff9c4, cloudColor:0xffffff,
     sky:0x64b5f6, fog:0xb2ebf2, hemiSky:0xe0f7fa, hemiGround:0x4e6e58,
-    ground:[0.35,0.48,0.40], surface:[0.90,0.78,0.46], flash:[0.65,1.00,0.55], particle:0xa5d6a7, beacon:0x69f0ae,
+    ground:[0.35,0.48,0.40], surface:[0.88,0.77,0.48], flash:[0.65,1.00,0.55], particle:0xa5d6a7, beacon:0x69f0ae,
     threshold:0.25, ruinsHiddenY:-14,
     gen:(x,z)=> 2.4 + Math.cos(x*0.038)*Math.cos(z*0.038)*1.8 + Math.sin(x*0.1+z*0.07)*0.55
   },
   {
     id:"crystal", name:"紫水晶の谷", icon:"🔮", unit:"粉", totalGrains:1.2e14, worldSize:184,
+    skyTop:"#2a145c", skyHorizon:"#b388ff", sunColor:0xf3e5f5, cloudColor:0xd1c4e9,
     sky:0x5e35b1, fog:0x7e57c2, hemiSky:0xe1bee7, hemiGround:0x311b92,
-    ground:[0.24,0.21,0.36], surface:[0.78,0.62,0.96], flash:[0.92,0.65,1.00], particle:0xea80fc, beacon:0xe040fb,
+    ground:[0.24,0.21,0.36], surface:[0.76,0.62,0.95], flash:[0.92,0.65,1.00], particle:0xea80fc, beacon:0xe040fb,
     threshold:0.24, ruinsHiddenY:-14,
     gen:(x,z)=> 2.6 + Math.sin(x*0.035-z*0.04)*1.9 + Math.cos(x*0.08+z*0.09)*0.65
   },
   {
     id:"crimson", name:"紅蓮の荒野", icon:"🟥", unit:"砂", totalGrains:3.6e14, worldSize:200,
+    skyTop:"#5c1313", skyHorizon:"#ff8a65", sunColor:0xffcc80, cloudColor:0xd7a89c,
     sky:0xc62828, fog:0xd84315, hemiSky:0xffccbc, hemiGround:0x4a1414,
-    ground:[0.32,0.18,0.18], surface:[0.92,0.46,0.32], flash:[1.00,0.85,0.30], particle:0xff8a65, beacon:0xffab40,
+    ground:[0.32,0.18,0.18], surface:[0.90,0.46,0.32], flash:[1.00,0.85,0.30], particle:0xff8a65, beacon:0xffab40,
     threshold:0.25, ruinsHiddenY:-14,
     gen:(x,z)=> 2.8 + Math.cos(x*0.032+z*0.035)*2.0 + Math.sin(x*0.07-z*0.08)*0.7
   },
   {
     id:"saltlake", name:"蒼穹の塩湖", icon:"🧂", unit:"塩", totalGrains:1.1e15, worldSize:218,
+    skyTop:"#0277bd", skyHorizon:"#e1f5fe", sunColor:0xffffff, cloudColor:0xffffff,
     sky:0x4fc3f7, fog:0xe1f5fe, hemiSky:0xffffff, hemiGround:0x78909c,
     ground:[0.46,0.56,0.64], surface:[0.94,0.98,1.00], flash:[0.40,0.95,1.00], particle:0xe0f7fa, beacon:0x18ffff,
     threshold:0.22, ruinsHiddenY:-14,
@@ -256,6 +261,7 @@ const STAGES = [
   },
   {
     id:"galaxy", name:"銀河の砂海", icon:"🌌", unit:"星", totalGrains:3.5e15, worldSize:236,
+    skyTop:"#090d24", skyHorizon:"#3949ab", sunColor:0xfff59d, cloudColor:0x9fa8da,
     sky:0x1a237e, fog:0x283593, hemiSky:0x9fa8da, hemiGround:0x0d1333,
     ground:[0.14,0.16,0.28], surface:[0.65,0.72,1.00], flash:[1.00,0.95,0.55], particle:0xfff59d, beacon:0xffff00,
     threshold:0.24, ruinsHiddenY:-14,
@@ -269,6 +275,67 @@ const GRAVITY = 24;
 const JUMP_SPEED = 9.2;
 const MAX_RAY_DIST = 56;
 const PLAYER_RADIUS = 0.85;
+
+function makeGrainTexture(size=256){
+  const cv = document.createElement("canvas"); cv.width = cv.height = size;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#e8e8e8"; ctx.fillRect(0,0,size,size);
+  for(let i=0;i<6500;i++){
+    const x=Math.random()*size, y=Math.random()*size, r=Math.random()*1.8+0.4;
+    const v = 205 + Math.floor((Math.random()-0.5)*70);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(x,y,r,r);
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(16, 16);
+  return tex;
+}
+function makeBrickTexture(base="#9e5332", mortar="#6e3a24"){
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = mortar; ctx.fillRect(0,0,256,256);
+  const rows=8, cols=4, bh=256/rows, bw=256/cols;
+  for(let r=0;r<rows;r++){
+    const off = (r%2)*bw/2;
+    for(let c=-1;c<=cols;c++){
+      ctx.fillStyle = base;
+      ctx.globalAlpha = 0.86 + Math.random()*0.18;
+      ctx.fillRect(c*bw+off+3, r*bh+3, bw-6, bh-6);
+    }
+  }
+  ctx.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2,2);
+  return tex;
+}
+function makeStoneTexture(){
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#c9b69a"; ctx.fillRect(0,0,256,256);
+  for(let i=0;i<3000;i++){
+    const x=Math.random()*256, y=Math.random()*256, v=170+Math.floor((Math.random()-0.5)*60);
+    ctx.fillStyle = `rgba(${v},${v-12},${v-26},0.45)`;
+    ctx.fillRect(x,y,2,2);
+  }
+  ctx.strokeStyle = "rgba(95,78,56,0.35)"; ctx.lineWidth = 3;
+  for(let y=0;y<256;y+=64){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(256,y); ctx.stroke(); }
+  for(let x=0;x<256;x+=128){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,256); ctx.stroke(); }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+function makeSkyTexture(topHex, horHex){
+  const cv = document.createElement("canvas"); cv.width = 4; cv.height = 256;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,0,256);
+  g.addColorStop(0.0, topHex);
+  g.addColorStop(0.55, horHex);
+  g.addColorStop(1.0, horHex);
+  ctx.fillStyle = g; ctx.fillRect(0,0,4,256);
+  return new THREE.CanvasTexture(cv);
+}
 
 function toolArtSvg(i){
   const t = TOOLS[i] || TOOLS[0];
@@ -387,8 +454,10 @@ const remaining = () => isTerrainCleared() ? 0 : Math.max(1, Math.round(totalGra
 
 load();
 const canvas = document.getElementById("c");
-let renderer, scene, camera, hemiLight, terrain, terrainPos, ruins, warpPad, fireLight, handGroup, beaconPoints;
+let renderer, scene, camera, hemiLight, sunLight, skyDome, sunMesh, cloudGroup;
+let terrain, terrainPos, ruins, warpPad, fireLight, handGroup, beaconPoints;
 let decorGroup = null, treasureGroup = null, furnaceGroup = null, treasureSprites = [];
+let grainTex = null, brickTex = null, stoneTex = null;
 let radarTimer = 0, flashPhase = 0, ruinsFlightTimer = 0;
 const player = {x:0, z:furnacePos().z-10, yaw:0, pitch:-0.12, yOffset:0, velY:0, grounded:true};
 const raycaster = new THREE.Raycaster();
@@ -451,11 +520,12 @@ function resolveCollisions(){
   }
 }
 
-function addMesh(parent, geo, color, x, y, z, rx, ry, rz){
-  const mat = typeof color === "number" ? new THREE.MeshLambertMaterial({color}) : color;
+function addMesh(parent, geo, matOrColor, x, y, z, rx, ry, rz){
+  const mat = typeof matOrColor === "number" ? new THREE.MeshStandardMaterial({color:matOrColor, roughness:0.75, metalness:0.08}) : matOrColor;
   const m = new THREE.Mesh(geo, mat);
   m.position.set(x||0, y||0, z||0);
   if(rx||ry||rz) m.rotation.set(rx||0, ry||0, rz||0);
+  m.castShadow = true; m.receiveShadow = true;
   parent.add(m);
   return m;
 }
@@ -465,33 +535,34 @@ function rebuildHandTool(){
   while(handGroup.children.length) handGroup.remove(handGroup.children[0]);
   const skin = 0xf2c49b, wood = 0x8d6e63, metal = 0xd0d8e0, dark = 0x263238;
   const t = S.tool;
+  const metalMat = new THREE.MeshStandardMaterial({color:metal, roughness:0.25, metalness:0.75});
 
   if(t === 0){
     addMesh(handGroup, new THREE.BoxGeometry(0.18,0.12,0.18), skin, 0,0,0);
     for(let f=0;f<4;f++) addMesh(handGroup, new THREE.BoxGeometry(0.034,0.11,0.038), skin, -0.058+f*0.038, -0.02, -0.10);
   }else if(t === 1){
     addMesh(handGroup, new THREE.BoxGeometry(0.14,0.1,0.12), skin, 0,0.03,0.04);
-    addMesh(handGroup, new THREE.CylinderGeometry(0.015,0.015,0.34,8), metal, 0,0.01,-0.14, Math.PI/2.4);
-    addMesh(handGroup, new THREE.SphereGeometry(0.085,12,8,0,Math.PI*2,0,Math.PI/2), 0xffffff, 0,-0.04,-0.32, Math.PI);
+    addMesh(handGroup, new THREE.CylinderGeometry(0.015,0.015,0.34,10), metalMat, 0,0.01,-0.14, Math.PI/2.4);
+    addMesh(handGroup, new THREE.SphereGeometry(0.085,14,10,0,Math.PI*2,0,Math.PI/2), metalMat, 0,-0.04,-0.32, Math.PI);
   }else if(t === 2){
-    addMesh(handGroup, new THREE.CylinderGeometry(0.022,0.022,0.52,8), wood, 0,0.04,-0.22, Math.PI/2.5);
-    addMesh(handGroup, new THREE.BoxGeometry(0.22,0.03,0.26), metal, 0,-0.05,-0.46, 0.35);
+    addMesh(handGroup, new THREE.CylinderGeometry(0.022,0.022,0.52,10), wood, 0,0.04,-0.22, Math.PI/2.5);
+    addMesh(handGroup, new THREE.BoxGeometry(0.22,0.03,0.26), metalMat, 0,-0.05,-0.46, 0.35);
   }else if(t === 3){
-    addMesh(handGroup, new THREE.CylinderGeometry(0.17,0.12,0.24,14), 0x29b6f6, 0,-0.04,-0.28);
-    addMesh(handGroup, new THREE.TorusGeometry(0.15,0.018,8,16), 0xe0f7fa, 0,0.08,-0.28, Math.PI/2);
+    addMesh(handGroup, new THREE.CylinderGeometry(0.17,0.12,0.24,16), 0x29b6f6, 0,-0.04,-0.28);
+    addMesh(handGroup, new THREE.TorusGeometry(0.15,0.018,8,18), metalMat, 0,0.08,-0.28, Math.PI/2);
   }else if(t === 4){
     addMesh(handGroup, new THREE.BoxGeometry(0.32,0.14,0.36), 0xff7043, 0,-0.04,-0.30, 0.15);
     addMesh(handGroup, new THREE.TorusGeometry(0.09,0.03,8,14), dark, 0,-0.12,-0.50, 0, Math.PI/2);
   }else if(t === 5){
-    addMesh(handGroup, new THREE.CylinderGeometry(0.11,0.14,0.38,14), 0x5c6bc0, 0,0,-0.26, Math.PI/2);
-    addMesh(handGroup, new THREE.TorusGeometry(0.14,0.03,8,16), 0x80deea, 0,0,-0.46);
+    addMesh(handGroup, new THREE.CylinderGeometry(0.11,0.14,0.38,16), 0x5c6bc0, 0,0,-0.26, Math.PI/2);
+    addMesh(handGroup, new THREE.TorusGeometry(0.14,0.03,8,18), 0x80deea, 0,0,-0.46);
   }else if(t === 6){
     addMesh(handGroup, new THREE.BoxGeometry(0.28,0.18,0.38), 0xffa726, 0,-0.03,-0.26);
-    addMesh(handGroup, new THREE.CylinderGeometry(0.07,0.09,0.24,10), dark, 0,-0.06,-0.50, Math.PI/2);
+    addMesh(handGroup, new THREE.CylinderGeometry(0.07,0.09,0.24,12), dark, 0,-0.06,-0.50, Math.PI/2);
   }else if(t === 7){
     addMesh(handGroup, new THREE.BoxGeometry(0.30,0.16,0.28), 0xffd54f, 0,-0.05,-0.20);
     addMesh(handGroup, new THREE.BoxGeometry(0.10,0.08,0.38), 0xf9a825, 0,0.06,-0.40, -0.35);
-    addMesh(handGroup, new THREE.BoxGeometry(0.18,0.16,0.16), metal, 0,-0.06,-0.58, 0.5);
+    addMesh(handGroup, new THREE.BoxGeometry(0.18,0.16,0.16), metalMat, 0,-0.06,-0.58, 0.5);
   }else if(t === 8){
     addMesh(handGroup, new THREE.BoxGeometry(0.26,0.12,0.52), 0x00897b, 0,-0.05,-0.28);
     addMesh(handGroup, new THREE.BoxGeometry(0.16,0.12,0.20), 0xe0f2f1, 0,0.06,-0.24);
@@ -499,11 +570,11 @@ function rebuildHandTool(){
     addMesh(handGroup, new THREE.BoxGeometry(0.24,0.20,0.44), 0x43a047, 0,-0.02,-0.28);
     addMesh(handGroup, new THREE.BoxGeometry(0.20,0.06,0.18), 0xfff59d, 0,-0.12,-0.42);
   }else if(t === 10){
-    addMesh(handGroup, new THREE.CylinderGeometry(0.08,0.08,0.48,12), 0xe3f2fd, 0,0,-0.28, Math.PI/2);
+    addMesh(handGroup, new THREE.CylinderGeometry(0.08,0.08,0.48,14), 0xe3f2fd, 0,0,-0.28, Math.PI/2);
     addMesh(handGroup, new THREE.BoxGeometry(0.46,0.04,0.14), 0x42a5f5, 0,0,-0.24);
   }else{
-    addMesh(handGroup, new THREE.TorusGeometry(0.17,0.04,12,24), 0xce93d8, 0,-0.02,-0.42);
-    addMesh(handGroup, new THREE.SphereGeometry(0.12,14,12), new THREE.MeshBasicMaterial({color:0x090012}), 0,-0.02,-0.42);
+    addMesh(handGroup, new THREE.TorusGeometry(0.17,0.04,14,24), 0xce93d8, 0,-0.02,-0.42);
+    addMesh(handGroup, new THREE.SphereGeometry(0.12,16,12), new THREE.MeshBasicMaterial({color:0x090012}), 0,-0.02,-0.42);
   }
 }
 
@@ -526,6 +597,43 @@ function updateBeaconPoints(){
   return {count: coords.length/3, nearest: Number.isFinite(minDist) ? Math.round(minDist) : null};
 }
 
+function rebuildSkyAndClouds(){
+  const st = stage();
+  if(skyDome) scene.remove(skyDome);
+  if(sunMesh) scene.remove(sunMesh);
+  if(cloudGroup) scene.remove(cloudGroup);
+
+  skyDome = new THREE.Mesh(
+    new THREE.SphereGeometry(380, 24, 16),
+    new THREE.MeshBasicMaterial({map:makeSkyTexture(st.skyTop, st.skyHorizon), side:THREE.BackSide, fog:false})
+  );
+  scene.add(skyDome);
+
+  sunMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(12, 16, 12),
+    new THREE.MeshBasicMaterial({color:st.sunColor, fog:false})
+  );
+  sunMesh.position.set(110, 140, 75);
+  scene.add(sunMesh);
+
+  cloudGroup = new THREE.Group();
+  const cMat = new THREE.MeshBasicMaterial({color:st.cloudColor, transparent:true, opacity:0.65, fog:false});
+  for(let i=0;i<14;i++){
+    const cg = new THREE.Group();
+    const ang = (i/14)*Math.PI*2;
+    const rad = 120 + (i%3)*45;
+    cg.position.set(Math.cos(ang)*rad, 62 + (i%4)*12, Math.sin(ang)*rad);
+    for(let b=0;b<3;b++){
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(8 + (b===1?4:0), 10, 8), cMat);
+      puff.scale.set(1.5, 0.55, 1.1);
+      puff.position.set((b-1)*10, b===1?2:0, (b%2)*3);
+      cg.add(puff);
+    }
+    cloudGroup.add(cg);
+  }
+  scene.add(cloudGroup);
+}
+
 function rebuildTerrainMesh(){
   if(terrain) scene.remove(terrain);
   const W = worldSize();
@@ -533,7 +641,10 @@ function rebuildTerrainMesh(){
   geo.rotateX(-Math.PI/2);
   terrainPos = geo.attributes.position;
   geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(terrainPos.count*3), 3));
-  terrain = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({vertexColors:true}));
+  terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+    vertexColors:true, map:grainTex, roughness:0.94, metalness:0.02
+  }));
+  terrain.receiveShadow = true;
   scene.add(terrain);
 }
 
@@ -541,32 +652,41 @@ function rebuildFurnace(){
   if(furnaceGroup) scene.remove(furnaceGroup);
   const F = furnacePos();
   const g = new THREE.Group(); g.position.set(F.x,0,F.z); scene.add(g);
-  box(6,3.4,4.4,0xa0522d,0,1.7,1.6,g); box(6.6,0.5,5.0,0x6d3418,0,3.6,1.6,g);
-  box(1.2,3.6,1.2,0x6d3418,1.9,5.2,2.6,g); box(2.2,1.9,0.3,0x2a1408,0,1.15,-0.65,g);
-  const fire=box(1.8,1.4,0.2,0xff7722,0,1.05,-0.85,g);
-  fire.material=new THREE.MeshBasicMaterial({color:0xff8830});
-  fireLight=new THREE.PointLight(0xff8844,1.6,16); fireLight.position.set(0,1.6,-2); g.add(fireLight);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(4.6,5.2,40),
-    new THREE.MeshBasicMaterial({color:0xffd54f,transparent:true,opacity:0.55,side:THREE.DoubleSide}));
+  const brickMat = new THREE.MeshStandardMaterial({map:brickTex, roughness:0.88, metalness:0.05});
+  const darkBrickMat = new THREE.MeshStandardMaterial({color:0x5d2e18, roughness:0.9});
+  addMesh(g, new THREE.BoxGeometry(6,3.4,4.4), brickMat, 0,1.7,1.6);
+  addMesh(g, new THREE.BoxGeometry(6.8,0.55,5.2), darkBrickMat, 0,3.6,1.6);
+  addMesh(g, new THREE.BoxGeometry(1.3,3.9,1.3), brickMat, 1.9,5.3,2.6);
+  addMesh(g, new THREE.BoxGeometry(2.3,2.0,0.35), 0x24130b, 0,1.15,-0.65);
+  const fire = new THREE.Mesh(new THREE.BoxGeometry(1.85,1.45,0.22), new THREE.MeshBasicMaterial({color:0xff9800}));
+  fire.position.set(0,1.05,-0.85); g.add(fire);
+  fireLight = new THREE.PointLight(0xff8f2b, 2.2, 20); fireLight.position.set(0,1.8,-2.2); g.add(fireLight);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(4.5,5.3,48),
+    new THREE.MeshBasicMaterial({color:0xffd54f,transparent:true,opacity:0.62,side:THREE.DoubleSide}));
   ring.rotation.x=-Math.PI/2; ring.position.set(0,0.16,-3); g.add(ring);
   furnaceGroup = g;
 }
 
 function buildRuins(){
   ruins=new THREE.Group(); ruins.position.set(0,-14,-6); scene.add(ruins);
-  const stone=0xcbb59a, stone2=0xb89a76, roof=0x9a6a4a;
-  box(12,1.2,9,stone2,0,0.6,0,ruins);
-  for(let i=-2;i<=2;i++){ box(0.9,5.5,0.9,stone,i*2.6,3.9,3.4,ruins); box(0.9,5.5,0.9,stone,i*2.6,3.9,-3.4,ruins); }
-  box(13,1.0,9.6,roof,0,7.1,0,ruins); box(9,1.4,6.4,roof,0,8.2,0,ruins);
+  const sMat = new THREE.MeshStandardMaterial({map:stoneTex, roughness:0.86, metalness:0.04});
+  const roofMat = new THREE.MeshStandardMaterial({color:0x8c5e3c, roughness:0.8});
+  addMesh(ruins, new THREE.BoxGeometry(12,1.2,9), sMat, 0,0.6,0);
+  for(let i=-2;i<=2;i++){
+    addMesh(ruins, new THREE.CylinderGeometry(0.45,0.5,5.5,12), sMat, i*2.6,3.9,3.4);
+    addMesh(ruins, new THREE.CylinderGeometry(0.45,0.5,5.5,12), sMat, i*2.6,3.9,-3.4);
+  }
+  addMesh(ruins, new THREE.BoxGeometry(13.2,1.0,9.8), roofMat, 0,7.1,0);
+  addMesh(ruins, new THREE.BoxGeometry(9.2,1.4,6.4), roofMat, 0,8.2,0);
   warpPad = new THREE.Mesh(
-    new THREE.RingGeometry(2.1, 3.3, 32),
-    new THREE.MeshBasicMaterial({color:0xea80fc, transparent:true, opacity:0.85, side:THREE.DoubleSide})
+    new THREE.RingGeometry(2.1, 3.4, 36),
+    new THREE.MeshBasicMaterial({color:0xea80fc, transparent:true, opacity:0.88, side:THREE.DoubleSide})
   );
-  warpPad.rotation.x = -Math.PI/2; warpPad.position.set(0, 1.3, 0); ruins.add(warpPad);
+  warpPad.rotation.x = -Math.PI/2; warpPad.position.set(0, 1.32, 0); ruins.add(warpPad);
   RUIN_BUILDING_OFFSETS.forEach(([ox,oz,w],i)=>{
     const h=2.4+(i%4)*0.7;
-    box(w,h,w*0.85,i%2?stone:stone2,ox,h/2,oz,ruins);
-    const r=box(w+0.7,0.5,w*0.85+0.7,roof,ox,h+0.25,oz,ruins); r.rotation.y=(i%3-1)*0.15;
+    addMesh(ruins, new THREE.BoxGeometry(w,h,w*0.85), sMat, ox,h/2,oz);
+    addMesh(ruins, new THREE.BoxGeometry(w+0.7,0.5,w*0.85+0.7), roofMat, ox,h+0.25,oz, 0,(i%3-1)*0.15,0);
   });
 }
 
@@ -577,13 +697,18 @@ function rebuildDecor(){
   let seed = 12345 + S.stageIndex * 997;
   const rnd = ()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; };
   const rockColliders = [];
+  const rockMat = new THREE.MeshStandardMaterial({color:0x78746e, roughness:0.9, metalness:0.05});
   const count = 36 + S.stageIndex * 6;
   for(let i=0;i<count;i++){
     const x=(rnd()-0.5)*(W-8), z=(rnd()-0.5)*(W-8);
     if(Math.hypot(x-F.x,z-F.z)<11 || Math.hypot(x,z+6)<16) continue;
-    const s=0.5+rnd()*1.2;
-    const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(s), new THREE.MeshLambertMaterial({color:0x7d7a75}));
-    rock.position.set(x,heightAt(x,z)+s*0.3,z); decorGroup.add(rock);
+    const s=0.55+rnd()*1.25;
+    const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 1), rockMat);
+    rock.position.set(x, heightAt(x,z)+s*0.28, z);
+    rock.rotation.set(rnd()*3, rnd()*3, rnd()*3);
+    rock.scale.set(1, 0.72+rnd()*0.4, 1);
+    rock.castShadow = true; rock.receiveShadow = true;
+    decorGroup.add(rock);
     rockColliders.push({type:"circle", x, z, r:s*0.95, requiresCleared:false});
   }
   rebuildStageColliders();
@@ -611,17 +736,20 @@ function rebuildTreasures(){
 let particles=[];
 function spawnSand(x,y,z,n){
   const color = stage().particle;
+  const mat = new THREE.MeshStandardMaterial({color, roughness:0.85});
   for(let i=0;i<n;i++){
-    const m=new THREE.Mesh(new THREE.SphereGeometry(0.06+Math.random()*0.07,5,4), new THREE.MeshBasicMaterial({color}));
-    m.position.set(x+(Math.random()-0.5)*0.8, y+Math.random()*0.3, z+(Math.random()-0.5)*0.8);
+    const m=new THREE.Mesh(new THREE.SphereGeometry(0.06+Math.random()*0.075,6,5), mat);
+    m.position.set(x+(Math.random()-0.5)*0.9, y+Math.random()*0.35, z+(Math.random()-0.5)*0.9);
     scene.add(m);
-    particles.push({m,vx:(Math.random()-0.5)*1.6,vy:2.2+Math.random()*1.8,vz:(Math.random()-0.5)*1.6,life:0.65});
+    particles.push({m,vx:(Math.random()-0.5)*2.0,vy:2.4+Math.random()*2.0,vz:(Math.random()-0.5)*2.0,life:0.7});
   }
 }
 function updateParticles(dt){
   for(let i=particles.length-1;i>=0;i--){
-    const p=particles[i]; p.life-=dt; p.vy-=7*dt;
+    const p=particles[i]; p.life-=dt; p.vy-=7.5*dt;
     p.m.position.x+=p.vx*dt; p.m.position.y+=p.vy*dt; p.m.position.z+=p.vz*dt;
+    const sc = Math.max(0.1, p.life/0.7);
+    p.m.scale.setScalar(sc);
     if(p.life<=0){ scene.remove(p.m); particles.splice(i,1); }
   }
 }
@@ -680,8 +808,9 @@ function applyStageTheme(){
   const st = stage();
   if(!scene) return;
   scene.background = new THREE.Color(st.sky);
-  scene.fog = new THREE.Fog(st.fog, st.worldSize*0.55, st.worldSize*1.55);
+  scene.fog = new THREE.FogExp2(st.fog, 0.0052);
   if(hemiLight){ hemiLight.color.setHex(st.hemiSky); hemiLight.groundColor.setHex(st.hemiGround); }
+  rebuildSkyAndClouds();
   rebuildTerrainMesh();
   rebuildFurnace();
   rebuildDecor();
@@ -695,12 +824,31 @@ function initThree(){
   if(typeof THREE === "undefined") throw new Error("THREE is undefined");
   renderer = new THREE.WebGLRenderer({canvas, antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+
+  grainTex = makeGrainTexture(256);
+  brickTex = makeBrickTexture();
+  stoneTex = makeStoneTexture();
+
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(72, 1, 0.1, 500);
-  hemiLight = new THREE.HemisphereLight(0xdbeeff, 0x7d8288, 1.0);
+  camera = new THREE.PerspectiveCamera(72, 1, 0.1, 600);
+  hemiLight = new THREE.HemisphereLight(0xdbeeff, 0x7d8288, 0.95);
   scene.add(hemiLight);
-  const sun = new THREE.DirectionalLight(0xfff6dc, 1.65);
-  sun.position.set(40,60,25); scene.add(sun);
+  sunLight = new THREE.DirectionalLight(0xfff4d6, 1.85);
+  sunLight.position.set(55, 78, 38);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.width = 1024;
+  sunLight.shadow.mapSize.height = 1024;
+  sunLight.shadow.camera.near = 10;
+  sunLight.shadow.camera.far = 260;
+  const sh = 75;
+  sunLight.shadow.camera.left = -sh; sunLight.shadow.camera.right = sh;
+  sunLight.shadow.camera.top = sh; sunLight.shadow.camera.bottom = -sh;
+  sunLight.shadow.bias = -0.0005;
+  scene.add(sunLight);
 
   handGroup = new THREE.Group();
   handGroup.position.set(0.36,-0.32,-0.52);
@@ -732,10 +880,10 @@ function refreshTerrain(updateNormals){
     for(let i=0;i<=GRID;i++){
       const idx=j*GW+i, h=heights[idx];
       if(updateNormals) terrainPos.setY(idx, h);
-      const nz = (((i*73+j*149)%19)/19 - 0.5) * 0.06;
+      const nz = (((i*73+j*149)%19)/19 - 0.5) * 0.05;
       if(h >= st.threshold){
         const ridge = Math.min(1, h/3.4);
-        let r = sR - 0.11*ridge + nz, g = sG - 0.14*ridge + nz*0.8, b = sB - 0.08*ridge + nz*0.5;
+        let r = sR - 0.10*ridge + nz, g = sG - 0.13*ridge + nz*0.8, b = sB - 0.08*ridge + nz*0.5;
         if(flashing){
           const x = -W/2 + i*C;
           const d = Math.hypot(x - player.x, z - player.z);
@@ -752,21 +900,16 @@ function refreshTerrain(updateNormals){
           const mix = (0.35 + 0.65 * (1 - d / NEAR_FLASH_RADIUS)) * flashPhase;
           col.setXYZ(idx, gR*(1-mix) + fR*mix, gG*(1-mix) + fG*mix, gB*(1-mix) + fB*mix);
         }else{
-          col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
+          col.setXYZ(idx, gR + nz*0.5, gG + nz*0.5, gB + nz*0.5);
         }
       }else{
-        col.setXYZ(idx, gR + nz*0.6, gG + nz*0.6, gB + nz*0.6);
+        col.setXYZ(idx, gR + nz*0.5, gG + nz*0.5, gB + nz*0.5);
       }
     }
   }
   if(updateNormals) terrainPos.needsUpdate=true;
   col.needsUpdate=true;
   if(updateNormals) terrain.geometry.computeVertexNormals();
-}
-
-function box(w,h,d,color,x,y,z,parent){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshLambertMaterial({color}));
-  m.position.set(x,y,z); (parent||scene).add(m); return m;
 }
 
 function findNearestSand(x, z, maxR){
@@ -842,7 +985,7 @@ function scoopOnce(){
   }
   refreshTerrain(true);
   if(radarTimer > 0) updateBeaconPoints();
-  spawnSand(p.x, heightAt(p.x,p.z)+0.2, p.z, S.tool>=5?10:5);
+  spawnSand(p.x, heightAt(p.x,p.z)+0.2, p.z, S.tool>=5?14:7);
   floater("+"+fmt(amount)+"粒", 50, 54);
   checkTreasures(p);
   if(!S.cleared && isTerrainCleared()) onClear();
@@ -1023,7 +1166,7 @@ document.addEventListener("touchstart",e=>{
     if(isUI(t.target)) continue;
     if(t.clientX<window.innerWidth*0.42 && touches.stick===null){
       touches.stick=t.identifier; stickOrigin={x:Math.max(58,Math.min(window.innerWidth-58,t.clientX)),y:Math.max(58,Math.min(window.innerHeight-58,t.clientY))};
-      const b=$("stickBase"); b.style.display="block"; b.style.left=(stickOrigin.x-55)+"px"; b.style.top=(stickOrigin.y-55)+"px";
+      const b=$("stickBase"); b.style.display="block"; b.style.left=(stickOrigin.x-56)+"px"; b.style.top=(stickOrigin.y-56)+"px";
     }else if(touches.look===null){ touches.look=t.identifier; lookLast={x:t.clientX,y:t.clientY}; }
   }
   if(!isUI(e.target)) e.preventDefault();
@@ -1033,7 +1176,7 @@ document.addEventListener("touchmove",e=>{
     if(t.identifier===touches.stick){
       let dx=t.clientX-stickOrigin.x, dy=t.clientY-stickOrigin.y; const len=Math.hypot(dx,dy), max=46;
       if(len>max){ dx*=max/len; dy*=max/len; }
-      $("stickKnob").style.left=(31+dx)+"px"; $("stickKnob").style.top=(31+dy)+"px"; input.moveX=dx/max; input.moveY=dy/max;
+      $("stickKnob").style.left=(33+dx)+"px"; $("stickKnob").style.top=(33+dy)+"px"; input.moveX=dx/max; input.moveY=dy/max;
     }else if(t.identifier===touches.look){
       player.yaw-=(t.clientX-lookLast.x)*0.0042; player.pitch=Math.max(-0.9,Math.min(0.65,player.pitch-(t.clientY-lookLast.y)*0.0035));
       lookLast={x:t.clientX,y:t.clientY};
@@ -1118,6 +1261,7 @@ function loop(now){
       }
     }
 
+    if(cloudGroup) cloudGroup.rotation.y += dt * 0.012;
     if(input.scooping){ scoopTimer+=dt; const interval=S.tool>=5?0.09:0.16; while(scoopTimer>=interval){ scoopTimer-=interval; if(!scoopOnce()) break; } }
     sellCooldown-=dt;
     const F = furnacePos();
@@ -1132,7 +1276,7 @@ function loop(now){
     });
     ruins.position.y += ((S.cleared?0:stage().ruinsHiddenY) - ruins.position.y)*Math.min(1,dt*2.2);
     if(warpPad){ warpPad.rotation.z = now * 0.002; warpPad.visible = S.cleared; }
-    if(fireLight) fireLight.intensity=1.4+Math.sin(now/90)*0.35+Math.random()*0.15;
+    if(fireLight) fireLight.intensity=1.9+Math.sin(now/90)*0.45+Math.random()*0.2;
     if(radarTimer > 0 && beaconPoints){
       radarTimer = Math.max(0, radarTimer - dt);
       beaconPoints.visible = radarTimer > 0;
